@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "components.json"
-GROUP_ORDER = ["Foundations", "Components", "Data", "Liquid Glass", "Native shell",
+GROUP_ORDER = ["Foundations", "Components", "Data", "Operator", "Liquid Glass", "Native shell",
                "Spatial HUD", "Assistant HUD", "Materials", "Ecosystem", "Other"]
 
 

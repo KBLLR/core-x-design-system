@@ -3,6 +3,7 @@
     "Foundations",
     "Components",
     "Data",
+    "Operator",
     "Liquid Glass",
     "Native shell",
     "Spatial HUD",
@@ -155,6 +156,38 @@
       "height": 520,
       "subtitle": "StatTile · FunnelBar · ProvenanceChip · Sparkline",
       "summary": "One figure with its label: tabular value, optional unit, delta and footnote."
+    },
+    {
+      "name": "ConfirmAction",
+      "group": "Operator",
+      "width": 920,
+      "height": 460,
+      "subtitle": "Two-step mutation · exact route · reversibility · unavailable says why",
+      "summary": "A two-step control for every mutation: the action, then an inline strip that says what will change before anything runs."
+    },
+    {
+      "name": "DetailInspector",
+      "group": "Operator",
+      "width": 760,
+      "height": 450,
+      "subtitle": "Selected record · unknown, never zero · provenance · action bar",
+      "summary": "The selected record in full: its title, status, provenance, sections of fields and the actions that apply to it."
+    },
+    {
+      "name": "OpsList",
+      "group": "Operator",
+      "width": 920,
+      "height": 420,
+      "subtitle": "Jobs and runs · tone-coded status · keyboard rows · empty after a read",
+      "summary": "A keyboard-reachable list of operator records: jobs, runs, approvals, assignments or destinations, one per row."
+    },
+    {
+      "name": "TraceChain",
+      "group": "Operator",
+      "width": 760,
+      "height": 310,
+      "subtitle": "From trigger to evidence, for example · gaps stated, never filled",
+      "summary": "A numbered chain from what started a run to what it produced, for example trigger, job, approval, review, worker, run, evidence. The steps are whatever records the host links."
     },
     {
       "name": "GlassButton",

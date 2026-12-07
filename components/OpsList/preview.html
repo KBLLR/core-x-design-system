@@ -1,0 +1,52 @@
+<!-- @dsCard group="Operator" height=420 width=920 subtitle="Jobs and runs · tone-coded status · keyboard rows · empty after a read" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpsList</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&family=Inter:wght@200;300;400;500;600;700&display=swap">
+<style>
+html,body{background:var(--bg);width:920px;min-height:420px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 99px,#9a9a9a22 99px 100px),repeating-linear-gradient(90deg,transparent 0 99px,#9a9a9a22 99px 100px)}
+#root{position:relative;z-index:1;padding:22px 26px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
+.spec-lbl{font-family:var(--font-mono);font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { OpsList, EmptyState, Button } = window.KBLLRCoreXDesignSystem_019e2e;
+const h = React.createElement;
+
+const ITEMS = [
+  { id: 'job:daily-digest', kind: 'job', title: 'daily-digest', status: { label: 'succeeded', tone: 'up' },
+    subtitle: 'Summarises yesterday\'s runs for the Personal space.', meta: ['every 24h', 'last run 06:00', 'head:kbllr'] },
+  { id: 'job:warehouse-reindex', kind: 'job', title: 'warehouse-reindex', status: { label: 'running', tone: 'info' },
+    meta: ['every 6h', 'started 12:00', 'head:susi-q'] },
+  { id: 'run:2026-12-07_0600', kind: 'run', title: 'run_2026-12-07_0600', status: { label: 'failed', tone: 'down' },
+    badges: [{ label: 'needs review', tone: 'warn' }], meta: ['job daily-digest', 'exit 1', '6h ago'] },
+  { id: 'run:2026-12-06_2210', kind: 'run', title: 'run_2026-12-06_2210', status: { label: 'succeeded', tone: 'up' },
+    badges: [{ label: 'unattributed', tone: 'neutral', dotted: true, title: 'The run record carries no job id' }], meta: ['manual', '14h ago'] },
+  { id: 'job:notion-mirror', kind: 'job', title: 'notion-mirror', status: { label: 'paused', tone: 'warn' },
+    badges: [{ label: 'read only', tone: 'neutral' }], meta: ['mirror only', 'owner LeAgentDiary'], selectable: false }
+];
+
+function Demo() {
+  const [selected, setSelected] = React.useState('run:2026-12-07_0600');
+  return h('div', { className: 'cols' },
+    h('div', null,
+      h('div', { className: 'spec-lbl' }, 'automation jobs and runs · selected row · tab, then arrow keys'),
+      h(OpsList, { label: 'Automation jobs and runs', items: ITEMS, selectedId: selected, onSelect: setSelected,
+        renderActions: (item) => item.kind === 'run' ? h(Button, { size: 'sm', onClick: () => setSelected(item.id) }, 'Trace') : null })),
+    h('div', null,
+      h('div', { className: 'spec-lbl' }, 'empty · only after a successful read'),
+      h(OpsList, { label: 'Approvals', items: [], empty: h(EmptyState, { kind: 'empty', compact: true, title: 'No pending approvals',
+        detail: 'GET /v1/approvals answered at 12:04 with no open requests.' }) }),
+      h('div', { className: 'spec-lbl', style: { marginTop: 18 } }, 'read failed · no count, no empty'),
+      h(EmptyState, { kind: 'offline', compact: true, title: 'Scheduler unavailable', detail: 'GET /v1/automations/jobs did not answer within 15 s.', hint: './corex wall --once' })));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!-- @dsCard group="Operator" height=310 width=760 subtitle="From trigger to evidence, for example · gaps stated, never filled" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TraceChain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&family=Inter:wght@200;300;400;500;600;700&display=swap">
+<style>
+html,body{background:var(--bg);width:760px;min-height:310px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 99px,#9a9a9a22 99px 100px),repeating-linear-gradient(90deg,transparent 0 99px,#9a9a9a22 99px 100px)}
+#root{position:relative;z-index:1;padding:22px 26px}
+.spec-lbl{font-family:var(--font-mono);font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { TraceChain } = window.KBLLRCoreXDesignSystem_019e2e;
+const h = React.createElement;
+const open = () => {};
+
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  h('div', { className: 'spec-lbl' }, 'trace for run_2026-12-07_0600 · two gaps'),
+  h(TraceChain, { label: 'Trace for run_2026-12-07_0600', steps: [
+    { id: 'trigger', label: 'Trigger', ref: 'schedule:daily-digest', at: '2026-12-07 06:00:00' },
+    { id: 'job', label: 'Job', ref: 'daily-digest', status: { label: 'enabled', tone: 'up' }, onOpen: open },
+    { id: 'approval', label: 'Approval', ref: null },
+    { id: 'worker', label: 'Worker', ref: null, missing: 'not checked: the run record carries no worker id' },
+    { id: 'run', label: 'Run', ref: 'run_2026-12-07_0600', status: { label: 'failed', tone: 'down' }, at: '06:00:02', onOpen: open },
+    { id: 'evidence', label: 'Evidence', ref: 'warehouse:item/7f3c2a91', status: { label: 'partial', tone: 'warn' }, at: '06:00:19', onOpen: open, openLabel: 'Open' }
+  ] })));
+</script>
+</body>
+</html>
