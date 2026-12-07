@@ -4,7 +4,7 @@ A dashed, tone-coded pill for a short status or label.
 
 - `tone` colour-codes meaning: green ready, amber pending or full, red error, blue offline or debug. Never decorative.
 - `mono` is the default (service IDs, values); turn it off for Chakra Petch uppercase labels.
-- `dotted` is reserved for external or optional surfaces.
+- `dotted` is reserved for external, optional or unattributed surfaces (a run with no owning job, a hosted link).
 - `solid` inverts the fill. Use it for the single most important state on screen.
 - `dot` adds a leading 5px status dot.
 
