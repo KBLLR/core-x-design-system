@@ -1,4 +1,4 @@
-// KBLLR Core-X — component contracts (19)
+// KBLLR Core-X — component contracts (29 sections; some sections hold more than one component)
 // Read a contract before using a component. All are on window.KBLLRCoreXDesignSystem_019e2e.
 
 // ─────────────── Badge ───────────────
@@ -710,3 +710,142 @@ export interface ActionHUDProps {
 }
 /** Presentational. Haloform's provider owns the session; pass its values in. */
 export declare function ActionHUD(props: ActionHUDProps): JSX.Element;
+
+// ─────────────── OpsList ───────────────
+export interface OpsListStatus {
+  label: string;
+  /** Colour-codes meaning; the label always names the state. */
+  tone: BadgeTone;
+  /** Dotted border: external, optional or unattributed (for example "unattributed", a hosted link). */
+  dotted?: boolean;
+  /** Tooltip with the source of the status. */
+  title?: string;
+}
+export interface OpsListItem {
+  id: string;
+  /** Primary label, usually an id or a short title. Mono. */
+  title: React.ReactNode;
+  /** Mono kind tag before the title: "job", "run", "approval". */
+  kind?: string;
+  /** One line of prose under the title. */
+  subtitle?: React.ReactNode;
+  /** Shown with a leading status dot. */
+  status?: OpsListStatus;
+  /** Extra badges after the status: availability, approval, owner. */
+  badges?: OpsListStatus[];
+  /** Mono meta tokens, joined with " · ". Empty, null and false entries are dropped. */
+  meta?: Array<string | null | undefined | false>;
+  /** Accessible name, used only when `title` is not plain text. The status, badges, subtitle and meta then become the row's description. */
+  ariaLabel?: string;
+  /** `false` renders this row as static content even when the list has `onSelect`. */
+  selectable?: boolean;
+}
+export interface OpsListProps {
+  /** Accessible name of the list, e.g. "Automation jobs". */
+  label: string;
+  items: readonly OpsListItem[];
+  /** The selected row gets `aria-current="true"` and a solid border. */
+  selectedId?: string | null;
+  /** Without it, every row is static content (no button). */
+  onSelect?: (id: string) => void;
+  /** Row actions, rendered outside the row button. Mutations go through ConfirmAction. */
+  renderActions?: (item: OpsListItem) => React.ReactNode;
+  /** Rendered instead of the list when `items` is empty: usually an EmptyState, and only after a read succeeded. */
+  empty?: React.ReactNode;
+  className?: string;
+}
+/** Keyboard: one row is tabbable; ArrowUp/ArrowDown move, Home/End jump, Enter or Space selects. */
+export declare function OpsList(props: OpsListProps): JSX.Element | null;
+
+// ─────────────── DetailInspector ───────────────
+export interface InspectorRow {
+  label: string;
+  /** `null`, `undefined`, "", `NaN` and an empty array render as an italic "unknown", never as an invented value. A boolean renders as "true" or "false". */
+  value: React.ReactNode | null | undefined;
+  /** Mono for ids, paths, timestamps and measured values. Default true. */
+  mono?: boolean;
+}
+export interface InspectorSection {
+  id: string;
+  title: string;
+  rows?: InspectorRow[];
+  children?: React.ReactNode;
+}
+export interface DetailInspectorProps {
+  /** Mono kind tag: "run", "approval", "house". */
+  kind?: string;
+  title: React.ReactNode;
+  status?: OpsListStatus;
+  badges?: OpsListStatus[];
+  /** Where the record came from and how fresh it is. */
+  provenance?: { status: ProvenanceStatus; detail?: string; age?: string };
+  sections: InspectorSection[];
+  /** The action bar: ConfirmAction for every mutation. */
+  actions?: React.ReactNode;
+  /** Shows a Close button in the header. */
+  onClose?: () => void;
+  /** Accessible name. Default "<kind> detail". */
+  label?: string;
+}
+/** The header is a focus target (`tabindex="-1"`, `data-detail-focus`) for moving focus to a newly selected record. */
+export declare function DetailInspector(props: DetailInspectorProps): JSX.Element;
+
+// ─────────────── ConfirmAction ───────────────
+export type Reversibility =
+  /** "reversal: supported by the owning service" */
+  | "reversible"
+  /** "reversal: not supported" */
+  | "irreversible"
+  /** "reversal: unknown". The default: state only what the owning service guarantees. */
+  | "unknown"
+  /** "side effects: none, enforced by the owning service". Only when the service enforces it, such as a server-forced dry run. */
+  | "no-side-effects";
+export interface ConfirmActionProps {
+  /** Trigger label, an operator imperative: "Run live", "Approve". */
+  label: string;
+  variant?: "primary" | "ghost" | "danger";
+  /** Default "sm". */
+  size?: "sm" | "md" | "lg";
+  icon?: React.ReactNode;
+  /** One sentence: what will change. Shown before anything runs. */
+  summary: string;
+  /** Mono facts to check before confirming. Name the exact route first: "POST /v1/automations/jobs/daily-digest/run". */
+  details?: string[];
+  reversibility?: Reversibility;
+  /** Default "Confirm & execute". */
+  confirmLabel?: string;
+  /** Default "Executing...". */
+  pendingLabel?: string;
+  /** When set, the trigger is disabled and the reason is shown beside it, in words. */
+  unavailableReason?: string | null;
+  /** Runs only after the second step. Return a short receipt line; throw to report the error. */
+  onConfirm: () => Promise<string | void> | string | void;
+}
+/** Inline, not modal. Focus moves to Cancel when the strip opens; Escape cancels; focus returns to the trigger. */
+export declare function ConfirmAction(props: ConfirmActionProps): JSX.Element;
+
+// ─────────────── TraceChain ───────────────
+export interface TraceStep {
+  /** Stable key for the stage, for example "trigger", "job", "approval", "review", "worker", "run", "evidence". */
+  id: string;
+  /** Stage name shown to the operator. */
+  label: string;
+  /** Record id at this stage. `null` when nothing is linked: the step shows `missing`, never a guess. */
+  ref: string | null;
+  status?: OpsListStatus | null;
+  /** Timestamp or age for this stage. */
+  at?: string | null;
+  /** Why the step has no record, in words. Default "not linked". For example "not checked: the run carries no worker id". */
+  missing?: string;
+  /** Opens the record in its own panel. Shown only for linked steps. */
+  onOpen?: () => void;
+  /** Default "Open". */
+  openLabel?: string;
+  extra?: React.ReactNode;
+}
+export interface TraceChainProps {
+  steps: TraceStep[];
+  /** Accessible name of the chain, e.g. "Trace for run_2026-12-07_0600". */
+  label: string;
+}
+export declare function TraceChain(props: TraceChainProps): JSX.Element;

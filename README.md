@@ -61,13 +61,24 @@ CXGlassGroup { toolbarButtons }                    // never glass on glass
 
 [skills/core-x-native/SKILL.md](skills/core-x-native/SKILL.md) gives a coding agent the rules for the native app. It is installed in Core-X as the `core-x-native` skill.
 
+## Operator patterns
+
+Four components for panels that read and change live state: `OpsList`, `DetailInspector`, `ConfirmAction` and `TraceChain`. The rule they enforce:
+
+- A panel shows a count or an empty state only after a successful read.
+- Stale data is kept and marked with its age, not cleared.
+- Every mutation is a two-step confirm that names the exact route and whether it can be undone.
+- An unavailable control stays visible and says why.
+
+Details and proposed changes to Badge, Button and EmptyState: [GUIDE.md](GUIDE.md#operator-patterns).
+
 ## What is in here
 
 | Path | What |
 |---|---|
 | [`tokens.json`](tokens.json) | Every value: 77 colours in 4 themes, type, spacing, radius, shadow, glass. The source of truth. |
 | [`tokens.css`](tokens.css) | The same tokens as CSS custom properties. |
-| [`components/`](components/) | 33 components, each with a README and a live preview. |
+| [`components/`](components/) | 36 components, each with a README and a live preview, plus the site cover card. Contracts are in `index.d.ts`. |
 | [`swift/`](swift/) | The SwiftUI glass reference. |
 | [`skills/`](skills/) | The agent skill. |
 | [`GUIDE.md`](GUIDE.md) | The full guide: content, visual foundations, motion, materials, ecosystem palette. |

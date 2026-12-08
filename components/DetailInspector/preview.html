@@ -1,0 +1,56 @@
+<!-- @dsCard group="Operator" height=450 width=760 subtitle="Selected record · unknown, never zero · provenance · action bar" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DetailInspector</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&family=Inter:wght@200;300;400;500;600;700&display=swap">
+<style>
+html,body{background:var(--bg);width:760px;min-height:450px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 99px,#9a9a9a22 99px 100px),repeating-linear-gradient(90deg,transparent 0 99px,#9a9a9a22 99px 100px)}
+#root{position:relative;z-index:1;padding:22px 26px}
+.spec-lbl{font-family:var(--font-mono);font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { DetailInspector, ConfirmAction } = window.KBLLRCoreXDesignSystem_019e2e;
+const h = React.createElement;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  h('div', { className: 'spec-lbl' }, 'run detail · missing values read unknown'),
+  h(DetailInspector, {
+    kind: 'run',
+    title: 'run_2026-12-07_0600',
+    status: { label: 'failed', tone: 'down' },
+    badges: [{ label: 'needs review', tone: 'warn' }],
+    provenance: { status: 'stale', age: '4m ago', detail: 'Last good read of GET /v1/runs/run_2026-12-07_0600; the latest poll timed out' },
+    onClose: () => {},
+    sections: [
+      { id: 'run', title: 'Run', rows: [
+        { label: 'job', value: 'daily-digest' },
+        { label: 'started', value: '2026-12-07 06:00:02' },
+        { label: 'finished', value: null },
+        { label: 'duration', value: undefined },
+        { label: 'attempts', value: '2' },
+        { label: 'error', value: 'Gateway did not answer POST /v1/responses within 15 s.', mono: false }
+      ] },
+      { id: 'owner', title: 'Owner', rows: [
+        { label: 'space', value: 'Personal', mono: false },
+        { label: 'head', value: 'head:kbllr' },
+        { label: 'worker', value: null }
+      ] }
+    ],
+    actions: [
+      h(ConfirmAction, { key: 'retry', label: 'Retry run', summary: 'Queues a new run of daily-digest with the same inputs.',
+        details: ['POST /v1/runs/run_2026-12-07_0600/retry', 'target: job daily-digest'], reversibility: 'irreversible',
+        onConfirm: async () => { await wait(700); return 'accepted · run_2026-12-07_1412 queued'; } }),
+      h(ConfirmAction, { key: 'cancel', label: 'Cancel run', summary: 'Stops the run.', reversibility: 'irreversible',
+        unavailableReason: 'the run already finished', onConfirm: () => {} })
+    ]
+  })));
+</script>
+</body>
+</html>

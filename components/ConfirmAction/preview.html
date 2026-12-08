@@ -1,0 +1,65 @@
+<!-- @dsCard group="Operator" height=460 width=920 subtitle="Two-step mutation · exact route · reversibility · unavailable says why" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ConfirmAction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&family=Inter:wght@200;300;400;500;600;700&display=swap">
+<style>
+html,body{background:var(--bg);width:920px;min-height:460px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 99px,#9a9a9a22 99px 100px),repeating-linear-gradient(90deg,transparent 0 99px,#9a9a9a22 99px 100px)}
+#root{position:relative;z-index:1;padding:22px 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;align-items:start}
+.cell{min-width:0}
+.spec-lbl{font-family:var(--font-mono);font-size:9px;color:var(--fg3);text-transform:uppercase;letter-spacing:0.1em;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { ConfirmAction } = window.KBLLRCoreXDesignSystem_019e2e;
+const h = React.createElement;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const RUN = {
+  label: 'Run live',
+  summary: 'Starts a live run of daily-digest now, outside its schedule.',
+  details: ['POST /v1/automations/jobs/daily-digest/run', 'mode: live', 'space: personal · head:kbllr'],
+  reversibility: 'irreversible'
+};
+
+const cell = (id, lbl, child) => h('div', { className: 'cell', id }, h('div', { className: 'spec-lbl' }, lbl), child);
+
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'grid' },
+  cell('c-idle', 'idle · try it', h(ConfirmAction, { ...RUN, onConfirm: async () => { await wait(900); return 'accepted · run_2026-12-07_1412 queued'; } })),
+  cell('c-confirming', 'confirming · summary, route, reversibility', h(ConfirmAction, { ...RUN, onConfirm: async () => { await wait(900); return 'accepted · run_2026-12-07_1413 queued'; } })),
+  cell('c-unavailable', 'unavailable · the reason in words', h(ConfirmAction, { label: 'Pause job', summary: 'Pauses daily-digest.',
+    unavailableReason: 'per-job pause is not supported by the scheduler API', onConfirm: () => {} })),
+  cell('c-dry', 'dry run · no side effects', h(ConfirmAction, { label: 'Dry run', summary: 'Plans a run of daily-digest without executing any step.',
+    details: ['POST /v1/automations/jobs/daily-digest/run?dry_run=true'], reversibility: 'no-side-effects', onConfirm: () => 'dry run planned · 4 steps, 0 executed' })),
+  cell('c-done', 'done · the receipt', h(ConfirmAction, { label: 'Approve', variant: 'primary', summary: 'Approves the request and releases the run.',
+    details: ['POST /v1/approvals/apr_2026-12-07_0007/approve'], reversibility: 'reversible', onConfirm: () => 'approved · apr_2026-12-07_0007' })),
+  cell('c-error', 'error · what the service said', h(ConfirmAction, { label: 'Stop scheduler', variant: 'danger', summary: 'Stops every scheduled job until it is started again.',
+    details: ['POST /v1/automations/scheduler/stop'], reversibility: 'reversible',
+    onConfirm: () => { throw new Error('409 Conflict: a run of warehouse-reindex is in progress'); } }))));
+
+// Open some instances so every state is visible without a click. Focus is held still while the
+// preview drives them, so the page around it does not jump; in use, opening moves focus to Cancel.
+(async () => {
+  const focus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function () {};
+  const press = (id, n) => { const b = document.querySelectorAll(`#${id} button:not([disabled])`)[n]; if (b) b.click(); };
+  try {
+    await wait(50);
+    press('c-confirming', 0);
+    press('c-dry', 0);
+    press('c-done', 0); await wait(0); press('c-done', 0);
+    press('c-error', 0); await wait(0); press('c-error', 0);
+    await wait(50);
+  } finally {
+    HTMLElement.prototype.focus = focus;
+  }
+})();
+</script>
+</body>
+</html>

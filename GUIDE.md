@@ -92,7 +92,7 @@ Three families, used strictly:
 - **Fira Code** — every telemetry token, log line, ID, badge with a service name, value display.
 
 ### Borders — the signature
-**1px dashed** is the dominant divider. Solid borders are reserved for **focus**, **selection** and **error** states. Cards, panels, badges, fields, tooltips — all dashed. The dashed line *is the brand*. `border-dotted` shows up only on external/optional surfaces (the "EXT" launcher card).
+**1px dashed** is the dominant divider. Solid borders are reserved for **focus**, **selection** and **error** states. Cards, panels, badges, fields, tooltips — all dashed. The dashed line *is the brand*. `border-dotted` shows up only on external, optional or unattributed surfaces (the "EXT" launcher card, a run with no owning job).
 
 ### Corner radius
 **Zero.** Every surface is a hard rectangle except for status dots, the voice record button, and a 5–8px dot inside a badge. Even buttons are flat rectangles. The one exception is the Liquid Glass layer: glass controls are capsules and glass surfaces take `radius-glass`.
@@ -193,6 +193,8 @@ Exported on `window.<Namespace>` via `_ds_bundle.js`. Each lives in `components/
 
 **Data** — **StatTile**, **FunnelBar**, **ProvenanceChip**, **Sparkline**.
 
+**Operator** — **OpsList** (keyboard rows of jobs, runs and approvals), **DetailInspector** (the selected record; missing values read "unknown"), **ConfirmAction** (two-step mutation with route and reversibility), **TraceChain** (trigger to evidence, gaps stated). Section below.
+
 **Native layer** — **GlassSurface**, **GlassGroup**, **GlassButton** · **Avatar**, **IdentityRow**, **ChatBubble**, **NativeShell** · **SpatialLabel**, **Graph**, **RadialGraph** · **ActionHUD** · **HologramMaterial**, **RoomNodeMaterial**. Sections below.
 
 ### Icons
@@ -203,6 +205,26 @@ Exported on `window.<Namespace>` via `_ds_bundle.js`. Each lives in `components/
 <Icon name="mode-voice" size={20} />          // React
 cxIconSvg('mode-voice', { size: 20 })          // vanilla → markup string
 ```
+
+### Operator patterns
+
+For panels that read and change live Core-X state: automations, runs, approvals, workers, assignments. They come from the Core-X operator workspace (KBLLR/core-x PR #322) and reuse **Badge**, **Button**, **EmptyState** and **ProvenanceChip**. Content is square with 1px dashed borders; selection, focus and the open confirm strip are solid. Never put them on glass.
+
+- **Show a count or an empty state only after a successful read.** Before the first read, show a Skeleton or a `loading` EmptyState. A failed read is `offline` or `error` with the fix, never `empty` and never 0.
+- **Keep stale data and mark it.** When a refresh fails, keep the last good rows and add a `stale` ProvenanceChip with the age. Do not clear the panel.
+- **Every mutation is a two-step ConfirmAction.** The strip names the exact route (`POST /v1/automations/jobs/daily-digest/run`) and one reversibility line: `reversal: supported by the owning service`, `reversal: not supported`, `reversal: unknown` (the default), or `side effects: none, enforced by the owning service`. Claim only what the owning service guarantees.
+- **An unavailable control says why.** Pass `unavailableReason`: the action stays visible, disabled, with the reason in words beside it. Never hide it or fake it.
+- **Missing is not zero.** DetailInspector renders `null` as an italic "unknown". TraceChain renders a missing link as "not linked" or "not checked: reason", and never fills it with a guess.
+- **Rows are reachable by keyboard.** OpsList rows are buttons with `aria-current` on the selected one; one row is in the Tab order and the arrow keys move between rows. Row actions sit outside the row button.
+- **Contrast.** Small muted text mixes `fg2` toward `fg1`; `fg3` is for non-essential labels only. Inside the operator components, `bundle.css` also gives the bundled Button, Badge and ProvenanceChip text-safe colours (they set raw hues inline today); outside them, those modules keep their own colours until the changes below land.
+- **Client-only.** Button takes no aria props yet, so ConfirmAction, DetailInspector and TraceChain set `aria-label`, `aria-describedby`, `aria-disabled` and `aria-busy` on the rendered button after mount. Server or static markup does not carry them.
+
+**Proposed changes to existing components.** The Core-X copies of Badge, Button and EmptyState added general behaviour that the bundled modules here lack. The operator components work around the gaps without changing those modules; the maintainer decides whether to adopt each one.
+
+- **Button:** forward a `ref`; pass `ariaLabel`, `ariaDescribedBy`, `ariaExpanded`, `ariaControls`, `title` and `className` through; add `pending` and `pendingLabel` (aria-disabled and aria-busy, activation ignored, focus kept, `cursor: progress` and 0.75 opacity) instead of `disabled`; ignore clicks while disabled or pending; a visible `:focus-visible` ring (2px `fg1`, accent offset); `icon` as a registry name; `data-size` and `data-full`. Colours, set from a stylesheet so hover works: primary is the inverted fill this guide already describes (`fg1` fill, `bg` text, accent border on hover), not `--accent` with `bg` text, which is 1.7:1 on `#ff7a3d`; ghost text mixes `fg2` 60% toward `fg1` (`fg2` alone is 3.8:1) and goes to `fg1` with a solid border on hover; danger text mixes `status-red` 80% toward `fg1`, border solid red on hover. Today ConfirmAction, DetailInspector and TraceChain set the aria attributes from a wrapper, and `bundle.css` overrides the colours inside the operator components.
+- **Badge:** pass `title`, `className` and `id` through (for tooltips and `aria-describedby`); use text-safe tone colours on light grounds, keeping the raw hue for the dot and border: neutral (`fg2`, 3.8:1), amber (2.3:1), green (3.4:1) and blue (3.6:1) small text fall below 4.5:1 on `#d1d1d0`; add `data-tone`. Today OpsList, DetailInspector and TraceChain wrap each badge in a span that carries `id`, `title` and `data-tone`.
+- **ProvenanceChip:** text-safe tone for the label, as for Badge (stale amber is 2.3:1 at 9px), and the age in the muted `fg2`/`fg1` mix instead of `fg-dim` (1.3:1 on `#d1d1d0`). Today DetailInspector wraps the chip and overrides both.
+- **EmptyState:** add `data-kind` and class hooks so a host can style it without inline styles; title and detail text in the muted `fg2`/`fg1` mix (`fg2` alone is 3.8:1), and the error title in the red mix; replace the hard-coded `rgba(138,48,48,0.04)`, `rgba(16,18,16,0.02)` and `rgba(255,255,255,0.32)` with token mixes (`color-mix` with `--status-red`, and `--bg-input`); let the hint wrap long commands.
 
 ---
 
@@ -451,13 +473,19 @@ From Haloform. **ActionHUD** shows the session state verbatim and puts an approv
 ├── panels.html                     ← panel taxonomy: 5 categories × 10 groups × 6 modes
 ├── playground.html                 ← every component live, beige/dark + rail toggles
 ├── thumbnail.html                  ← homepage tile
-├── components/                     ← 19 components, each <Name>/{Name.jsx,Name.d.ts,preview.html,README.md}
+├── components/                     ← 36 components and the site Cover card, each <Name>/{preview.html,README.md}; Name.jsx and Name.d.ts (Name.ts for the materials) where the module ships as its own file
 │   ├── bundle.js  bundle.css  index.d.ts           ← the bundle, its stylesheet, every contract merged
 │   ├── Button/ Badge/ Field/ Dropdown/ Icon/          ← primitives
 │   ├── Panel/ Card/ Rail/                              ← surfaces
 │   ├── Loader/ EntityLoader/ Skeleton/ EmptyState/ Marquee/  ← feedback
 │   ├── StatTile/ FunnelBar/ ProvenanceChip/ Sparkline/ ← data
-│   └── StatusDot/ ServiceChip/                         ← status
+│   ├── OpsList/ DetailInspector/ ConfirmAction/ TraceChain/  ← operator
+│   ├── StatusDot/ ServiceChip/                         ← status
+│   ├── GlassSurface/ GlassGroup/ GlassButton/          ← native: glass
+│   ├── Avatar/ IdentityRow/ ChatBubble/ NativeShell/   ← native: shell
+│   ├── SpatialLabel/ Graph/ RadialGraph/ ActionHUD/    ← native: spatial and HUD
+│   ├── HologramMaterial/ RoomNodeMaterial/             ← native: scene materials
+│   └── Cover/                                          ← the site cover card (preview only)
 ├── assets/
 │   ├── icons/icons.js              ← 137-glyph registry, Lucide-compatible
 │   ├── ecosystem/entities.js       ← 23 entities: accents, tiers, families, metaphors

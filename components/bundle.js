@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"KBLLRCoreXDesignSystem_019e2e","components":[{"name":"CX_ENTITIES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_INSTITUTIONS","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_HOUSES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_SPECTRUM","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_ICONS","sourcePath":"assets/icons/icons.js"},{"name":"CX_ICON_NAMES","sourcePath":"assets/icons/icons.js"},{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"Dropdown","sourcePath":"components/Dropdown/Dropdown.jsx"},{"name":"EmptyState","sourcePath":"components/EmptyState/EmptyState.jsx"},{"name":"EntityLoader","sourcePath":"components/EntityLoader/EntityLoader.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"FunnelBar","sourcePath":"components/FunnelBar/FunnelBar.jsx"},{"name":"Icon","sourcePath":"components/Icon/Icon.jsx"},{"name":"Loader","sourcePath":"components/Loader/Loader.jsx"},{"name":"Marquee","sourcePath":"components/Marquee/Marquee.jsx"},{"name":"Panel","sourcePath":"components/Panel/Panel.jsx"},{"name":"ProvenanceChip","sourcePath":"components/ProvenanceChip/ProvenanceChip.jsx"},{"name":"Rail","sourcePath":"components/Rail/Rail.jsx"},{"name":"ServiceChip","sourcePath":"components/ServiceChip/ServiceChip.jsx"},{"name":"Skeleton","sourcePath":"components/Skeleton/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/Sparkline/Sparkline.jsx"},{"name":"StatTile","sourcePath":"components/StatTile/StatTile.jsx"},{"name":"StatusDot","sourcePath":"components/StatusDot/StatusDot.jsx"},{"name":"GlassSurface","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassGroup","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassButton","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"Avatar","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"IdentityRow","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"ChatBubble","sourcePath":"components/ChatBubble/ChatBubble.jsx"},{"name":"SpatialLabel","sourcePath":"components/SpatialLabel/SpatialLabel.jsx"},{"name":"Graph","sourcePath":"components/Graph/Graph.jsx"},{"name":"RadialGraph","sourcePath":"components/Graph/Graph.jsx"},{"name":"ActionHUD","sourcePath":"components/ActionHUD/ActionHUD.jsx"}],"sourceHashes":{"assets/ecosystem/entities.js":"eecce104395c","assets/icons/icons.js":"b3aa990b8b94","components/Badge/Badge.jsx":"e0d2b07dfafa","components/Button/Button.jsx":"42dfde3b7021","components/Card/Card.jsx":"84ce050dfae5","components/Dropdown/Dropdown.jsx":"e8e737cce2d5","components/EmptyState/EmptyState.jsx":"79968967b212","components/EntityLoader/EntityLoader.jsx":"398cbdada6c8","components/Field/Field.jsx":"9190c5b064bc","components/FunnelBar/FunnelBar.jsx":"3d563e07bfc3","components/Icon/Icon.jsx":"5f736037d6ef","components/Loader/Loader.jsx":"23def181b001","components/Marquee/Marquee.jsx":"acb04cabe9cf","components/Panel/Panel.jsx":"fd01ad406dad","components/ProvenanceChip/ProvenanceChip.jsx":"8c9962aba36c","components/Rail/Rail.jsx":"e73a485d8947","components/ServiceChip/ServiceChip.jsx":"feb92c1da9aa","components/Skeleton/Skeleton.jsx":"577fe774f994","components/Sparkline/Sparkline.jsx":"c6991f9ecf79","components/StatTile/StatTile.jsx":"d8b6743e3e11","components/StatusDot/StatusDot.jsx":"c485f80ef1c7","starter/core-x-app/app.config.js":"cebf317d3ca3","starter/core-x-app/app/modules/home.jsx":"a348ae133f2b","starter/core-x-app/app/modules/ops.jsx":"b8de12aafb53","starter/core-x-app/app/shell.jsx":"c74cb6326400","ui_kits/launcher/AppRegistry.jsx":"3a2e3fff18f8","ui_kits/launcher/LauncherAppGrid.jsx":"34dee5ef220c","ui_kits/launcher/LauncherHome.jsx":"1659f9b09d01","ui_kits/launcher/LauncherTerminal.jsx":"8511069d94fc","ui_kits/launcher/LoginGate.jsx":"0bb84397be42","ui_kits/runtime-v2/BottomBar.jsx":"99caafc80e97","ui_kits/runtime-v2/LeftRail.jsx":"9727410787b6","ui_kits/runtime-v2/RenderPanel.jsx":"7e739c9a2232","ui_kits/runtime-v2/RendererWindow.jsx":"59f2a339d27e","ui_kits/runtime-v2/RightStack.jsx":"9a97c8d7517e","ui_kits/runtime-v2/TopBar.jsx":"c833b27b7fa7","ui_kits/runtime-v2/VoiceStage.jsx":"43b4101c5158","ui_kits/runtime-v2/tweaks-panel.jsx":"22c052960f83","ui_kits/runtime/BoardMode.jsx":"051922a80ca1","ui_kits/runtime/ChatMode.jsx":"8479aee46160","ui_kits/runtime/OrchestratorMode.jsx":"8dbff9931c30","ui_kits/runtime/RuntimeChrome.jsx":"cacf15574157","components/GlassSurface/GlassSurface.jsx":"6343fe199b87","components/Avatar/Avatar.jsx":"339f326b2820","components/ChatBubble/ChatBubble.jsx":"f36373c19f69","components/SpatialLabel/SpatialLabel.jsx":"4e9199b3f22c","components/Graph/Graph.jsx":"0200ead8bb72","components/ActionHUD/ActionHUD.jsx":"05cf1d9ec90f"},"inlinedExternals":[],"unexposedExports":[{"name":"cxEntity","sourcePath":"assets/ecosystem/entities.js"},{"name":"cxIconSvg","sourcePath":"assets/icons/icons.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"KBLLRCoreXDesignSystem_019e2e","components":[{"name":"CX_ENTITIES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_INSTITUTIONS","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_HOUSES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_SPECTRUM","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_ICONS","sourcePath":"assets/icons/icons.js"},{"name":"CX_ICON_NAMES","sourcePath":"assets/icons/icons.js"},{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"Dropdown","sourcePath":"components/Dropdown/Dropdown.jsx"},{"name":"EmptyState","sourcePath":"components/EmptyState/EmptyState.jsx"},{"name":"EntityLoader","sourcePath":"components/EntityLoader/EntityLoader.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"FunnelBar","sourcePath":"components/FunnelBar/FunnelBar.jsx"},{"name":"Icon","sourcePath":"components/Icon/Icon.jsx"},{"name":"Loader","sourcePath":"components/Loader/Loader.jsx"},{"name":"Marquee","sourcePath":"components/Marquee/Marquee.jsx"},{"name":"Panel","sourcePath":"components/Panel/Panel.jsx"},{"name":"ProvenanceChip","sourcePath":"components/ProvenanceChip/ProvenanceChip.jsx"},{"name":"Rail","sourcePath":"components/Rail/Rail.jsx"},{"name":"ServiceChip","sourcePath":"components/ServiceChip/ServiceChip.jsx"},{"name":"Skeleton","sourcePath":"components/Skeleton/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/Sparkline/Sparkline.jsx"},{"name":"StatTile","sourcePath":"components/StatTile/StatTile.jsx"},{"name":"StatusDot","sourcePath":"components/StatusDot/StatusDot.jsx"},{"name":"GlassSurface","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassGroup","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassButton","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"Avatar","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"IdentityRow","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"ChatBubble","sourcePath":"components/ChatBubble/ChatBubble.jsx"},{"name":"SpatialLabel","sourcePath":"components/SpatialLabel/SpatialLabel.jsx"},{"name":"Graph","sourcePath":"components/Graph/Graph.jsx"},{"name":"RadialGraph","sourcePath":"components/Graph/Graph.jsx"},{"name":"ActionHUD","sourcePath":"components/ActionHUD/ActionHUD.jsx"},{"name":"OpsList","sourcePath":"components/OpsList/OpsList.jsx"},{"name":"DetailInspector","sourcePath":"components/DetailInspector/DetailInspector.jsx"},{"name":"ConfirmAction","sourcePath":"components/ConfirmAction/ConfirmAction.jsx"},{"name":"TraceChain","sourcePath":"components/TraceChain/TraceChain.jsx"}],"sourceHashes":{"assets/ecosystem/entities.js":"eecce104395c","assets/icons/icons.js":"b3aa990b8b94","components/Badge/Badge.jsx":"e0d2b07dfafa","components/Button/Button.jsx":"42dfde3b7021","components/Card/Card.jsx":"84ce050dfae5","components/Dropdown/Dropdown.jsx":"e8e737cce2d5","components/EmptyState/EmptyState.jsx":"79968967b212","components/EntityLoader/EntityLoader.jsx":"398cbdada6c8","components/Field/Field.jsx":"9190c5b064bc","components/FunnelBar/FunnelBar.jsx":"3d563e07bfc3","components/Icon/Icon.jsx":"5f736037d6ef","components/Loader/Loader.jsx":"23def181b001","components/Marquee/Marquee.jsx":"acb04cabe9cf","components/Panel/Panel.jsx":"fd01ad406dad","components/ProvenanceChip/ProvenanceChip.jsx":"8c9962aba36c","components/Rail/Rail.jsx":"e73a485d8947","components/ServiceChip/ServiceChip.jsx":"feb92c1da9aa","components/Skeleton/Skeleton.jsx":"577fe774f994","components/Sparkline/Sparkline.jsx":"c6991f9ecf79","components/StatTile/StatTile.jsx":"d8b6743e3e11","components/StatusDot/StatusDot.jsx":"c485f80ef1c7","starter/core-x-app/app.config.js":"cebf317d3ca3","starter/core-x-app/app/modules/home.jsx":"a348ae133f2b","starter/core-x-app/app/modules/ops.jsx":"b8de12aafb53","starter/core-x-app/app/shell.jsx":"c74cb6326400","ui_kits/launcher/AppRegistry.jsx":"3a2e3fff18f8","ui_kits/launcher/LauncherAppGrid.jsx":"34dee5ef220c","ui_kits/launcher/LauncherHome.jsx":"1659f9b09d01","ui_kits/launcher/LauncherTerminal.jsx":"8511069d94fc","ui_kits/launcher/LoginGate.jsx":"0bb84397be42","ui_kits/runtime-v2/BottomBar.jsx":"99caafc80e97","ui_kits/runtime-v2/LeftRail.jsx":"9727410787b6","ui_kits/runtime-v2/RenderPanel.jsx":"7e739c9a2232","ui_kits/runtime-v2/RendererWindow.jsx":"59f2a339d27e","ui_kits/runtime-v2/RightStack.jsx":"9a97c8d7517e","ui_kits/runtime-v2/TopBar.jsx":"c833b27b7fa7","ui_kits/runtime-v2/VoiceStage.jsx":"43b4101c5158","ui_kits/runtime-v2/tweaks-panel.jsx":"22c052960f83","ui_kits/runtime/BoardMode.jsx":"051922a80ca1","ui_kits/runtime/ChatMode.jsx":"8479aee46160","ui_kits/runtime/OrchestratorMode.jsx":"8dbff9931c30","ui_kits/runtime/RuntimeChrome.jsx":"cacf15574157","components/GlassSurface/GlassSurface.jsx":"6343fe199b87","components/Avatar/Avatar.jsx":"339f326b2820","components/ChatBubble/ChatBubble.jsx":"f36373c19f69","components/SpatialLabel/SpatialLabel.jsx":"4e9199b3f22c","components/Graph/Graph.jsx":"0200ead8bb72","components/ActionHUD/ActionHUD.jsx":"05cf1d9ec90f","components/OpsList/OpsList.jsx":"b94bc9afcfdf","components/DetailInspector/DetailInspector.jsx":"a97022befc8c","components/ConfirmAction/ConfirmAction.jsx":"1084642e4ea9","components/TraceChain/TraceChain.jsx":"09a811151c2c"},"inlinedExternals":[],"unexposedExports":[{"name":"cxEntity","sourcePath":"assets/ecosystem/entities.js"},{"name":"cxIconSvg","sourcePath":"assets/icons/icons.js"},{"name":"AriaButton","sourcePath":"components/ConfirmAction/ConfirmAction.jsx"}]} */
 
 (() => {
 
@@ -7512,6 +7512,278 @@ function ActionHUD({ title = "Haloform HUD", state = "idle", output, proposal, r
 Object.assign(__ds_scope, { ActionHUD });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/ActionHUD/ActionHUD.jsx", error: String((e && e.message) || e) }); }
 
+// components/OpsList/OpsList.jsx
+try { (() => {
+// From Core-X OpsList: one row per job, run, approval, assignment or destination.
+// Rows are buttons with aria-current on the selected one; row actions sit outside the row button.
+const h = React.createElement;
+
+const isText = (node) => typeof node === "string" || typeof node === "number";
+
+function OpsList({ label, items = [], selectedId, onSelect, renderActions, empty, className }) {
+  const Badge = __ds_scope.Badge;
+  const listRef = React.useRef(null);
+  const baseId = React.useId();
+
+  // ArrowUp/ArrowDown move between rows, Home/End jump. Tab leaves the rows and reaches the actions.
+  const onKeyDown = React.useCallback((event) => {
+    const rows = Array.from(listRef.current ? listRef.current.querySelectorAll("button[data-ops-row-select]") : []);
+    if (!rows.length) return;
+    const at = rows.indexOf(event.currentTarget);
+    const next = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: rows.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    rows[Math.max(0, Math.min(rows.length - 1, next))].focus();
+  }, []);
+
+  if (!items.length) return empty || null;
+
+  const selectable = (item) => Boolean(onSelect) && item.selectable !== false;
+  const selectedIndex = items.findIndex((item) => item.id === selectedId && selectable(item));
+  const tabbable = selectedIndex >= 0 ? selectedIndex : items.findIndex(selectable);
+
+  // A badge wrapped so it can carry an id (for aria-describedby), a title, and data-tone for the
+  // text-safe colour in bundle.css.
+  const badge = (b, id, dot, key) => h("span", { key, id, className: "cx-opslist__badge", "data-tone": b.tone || "neutral", title: b.title },
+    h(Badge, { tone: b.tone, dotted: b.dotted, dot }, b.label));
+
+  return h("ul", { ref: listRef, className: ["cx-opslist", className].filter(Boolean).join(" "), "aria-label": label },
+    items.map((item, index) => {
+      const selected = item.id === selectedId;
+      const canSelect = selectable(item);
+      const meta = (item.meta || []).filter((t) => typeof t === "string" && t.length > 0);
+      const actions = renderActions ? renderActions(item) : null;
+      // Readable text names the row. A supplied ariaLabel only stands in for a non-text title,
+      // and then the status, badges, subtitle and meta become the description, so no fact is lost.
+      const useLabel = Boolean(item.ariaLabel) && !isText(item.title);
+      const rowId = `${baseId}-${index}`;
+      const badgeIds = (item.badges || []).map((_, i) => `${rowId}-badge-${i}`);
+      const describedBy = useLabel ? [item.status ? `${rowId}-status` : null, ...badgeIds,
+        item.subtitle ? `${rowId}-subtitle` : null, meta.length ? `${rowId}-meta` : null].filter(Boolean).join(" ") || undefined : undefined;
+      const content = [
+        h("span", { key: "head", className: "cx-opslist__head" },
+          item.kind ? h("span", { className: "cx-opslist__kind" }, item.kind) : null,
+          h("span", { className: "cx-opslist__title" }, item.title),
+          item.status ? badge(item.status, `${rowId}-status`, true) : null,
+          (item.badges || []).map((b, i) => badge(b, badgeIds[i], false, `${b.label}:${b.tone}:${i}`))),
+        item.subtitle ? h("span", { key: "sub", id: `${rowId}-subtitle`, className: "cx-opslist__subtitle" }, item.subtitle) : null,
+        meta.length ? h("span", { key: "meta", id: `${rowId}-meta`, className: "cx-opslist__meta" }, meta.join(" · ")) : null
+      ];
+      return h("li", { key: item.id, className: "cx-opslist__row", "data-selected": selected ? "true" : undefined,
+        "data-static": canSelect ? undefined : "true", "data-ops-id": item.id },
+        canSelect
+          ? h("button", { type: "button", className: "cx-opslist__select", "data-ops-row-select": "",
+              "aria-current": selected ? "true" : undefined, "aria-label": useLabel ? item.ariaLabel : undefined,
+              "aria-describedby": describedBy, tabIndex: index === tabbable ? 0 : -1,
+              onClick: () => onSelect(item.id), onKeyDown }, content)
+          : h("div", { className: "cx-opslist__select", "data-static": "true", "aria-current": selected ? "true" : undefined }, content),
+        actions ? h("div", { className: "cx-opslist__actions" }, actions) : null);
+    }));
+}
+Object.assign(__ds_scope, { OpsList });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/OpsList/OpsList.jsx", error: String((e && e.message) || e) }); }
+
+// components/DetailInspector/DetailInspector.jsx
+try { (() => {
+// From Core-X DetailInspector: the one place a selected record's fields, provenance and actions are shown.
+// A missing value renders as an italic "unknown", never as zero or an invented value.
+const h = React.createElement;
+
+// Missing reads "unknown": null, undefined, "", NaN and an empty array. A boolean is a real value and
+// reads "true" or "false"; React would otherwise render it as an empty cell.
+const isMissing = (v) => v === null || v === undefined || v === "" || (typeof v === "number" && Number.isNaN(v))
+  || (Array.isArray(v) && v.length === 0);
+const value = (row) => isMissing(row.value)
+  ? h("span", { className: "cx-inspector__unknown" }, "unknown")
+  : typeof row.value === "boolean" ? String(row.value) : row.value;
+
+function DetailInspector({ kind, title, status, badges, provenance, sections = [], actions, onClose, label }) {
+  const Badge = __ds_scope.Badge, Button = __ds_scope.Button, ProvenanceChip = __ds_scope.ProvenanceChip;
+  const AriaButton = __ds_scope.AriaButton;
+  // data-tone lets bundle.css give the badge text a colour that keeps 4.5:1 on the light ground.
+  const badge = (b, dot, key) => h("span", { key, className: "cx-opslist__badge", "data-tone": b.tone || "neutral", title: b.title },
+    h(Badge, { tone: b.tone, dotted: b.dotted, dot }, b.label));
+  return h("section", { className: "cx-inspector", "aria-label": label || `${kind || "record"} detail` },
+    // Focus target when a selection moves the operator to this record.
+    h("header", { className: "cx-inspector__header", tabIndex: -1, "data-detail-focus": "true" },
+      kind ? h("span", { className: "cx-opslist__kind" }, kind) : null,
+      h("span", { className: "cx-inspector__title" }, title),
+      status ? badge(status, true) : null,
+      (badges || []).map((b, i) => badge(b, false, `${b.label}:${b.tone}:${i}`)),
+      provenance ? h("span", { className: "cx-inspector__provenance", "data-status": provenance.status || "fresh" },
+        h(ProvenanceChip, { status: provenance.status, detail: provenance.detail, age: provenance.age })) : null,
+      onClose ? h(AriaButton, { attrs: { "aria-label": "Close detail" } }, h(Button, { size: "sm", onClick: onClose }, "Close")) : null),
+    sections.map((section) => h("section", { key: section.id, className: "cx-inspector__section", "aria-label": section.title },
+      h("h4", { className: "cx-inspector__section-title" }, section.title),
+      section.rows && section.rows.length
+        ? h("dl", { className: "cx-inspector__kv" }, section.rows.map((row) =>
+            h("div", { key: row.label, className: "cx-inspector__kv-row", "data-mono": row.mono === false ? "false" : "true" },
+              h("dt", null, row.label), h("dd", null, value(row)))))
+        : null,
+      section.children)),
+    actions ? h("footer", { className: "cx-inspector__actions" }, actions) : null);
+}
+Object.assign(__ds_scope, { DetailInspector });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/DetailInspector/DetailInspector.jsx", error: String((e && e.message) || e) }); }
+
+// components/ConfirmAction/ConfirmAction.jsx
+try { (() => {
+// From Core-X ConfirmAction: every mutation is two steps. The trigger opens an inline strip that
+// states what will change, the exact route, and whether it can be undone; only Confirm runs it.
+const h = React.createElement;
+
+const REVERSIBILITY = {
+  reversible: "reversal: supported by the owning service",
+  irreversible: "reversal: not supported",
+  unknown: "reversal: unknown",
+  "no-side-effects": "side effects: none, enforced by the owning service"
+};
+
+// The bundled Button takes no ref or aria props; reach its <button> through a wrapper. Shared with
+// DetailInspector and TraceChain through the bundle scope; not exported on the namespace. It sets the
+// attributes after mount, so they are missing from server or static markup: the bundle is client-only.
+// Delete it once Button forwards a ref and aria props (GUIDE.md, Operator patterns).
+function AriaButton({ attrs, buttonRef, children }) {
+  const ref = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const btn = ref.current && ref.current.querySelector("button");
+    if (buttonRef) buttonRef.current = btn;
+    if (btn && attrs) for (const [k, v] of Object.entries(attrs)) v == null ? btn.removeAttribute(k) : btn.setAttribute(k, v);
+    // A trigger that unmounts must not stay the focus target.
+    return () => { if (buttonRef && buttonRef.current === btn) buttonRef.current = null; };
+  });
+  return h("span", { ref, className: "cx-btnwrap" }, children);
+}
+
+function ConfirmAction({ label, variant = "ghost", size = "sm", icon, summary, details, reversibility = "unknown",
+  confirmLabel = "Confirm & execute", pendingLabel = "Executing...", unavailableReason, onConfirm }) {
+  const Button = __ds_scope.Button;
+  const [phase, setPhase] = React.useState("idle");
+  const [message, setMessage] = React.useState(null);
+  const rootRef = React.useRef(null), triggerRef = React.useRef(null), cancelRef = React.useRef(null);
+  const restoreFocus = React.useRef(false);
+  const mounted = React.useRef(true);
+  const reasonId = React.useId();
+
+  React.useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+
+  React.useEffect(() => {
+    if (phase === "confirming") {
+      if (cancelRef.current) cancelRef.current.focus();
+    } else if (phase !== "pending" && restoreFocus.current) {
+      // The strip, and the control that held focus, just unmounted: give focus back to the trigger.
+      restoreFocus.current = false;
+      if (triggerRef.current) triggerRef.current.focus();
+    }
+  }, [phase]);
+
+  // A control that becomes unavailable while its strip is open closes the strip, so it does not
+  // come back open, with a live Confirm, when the reason clears. A pending run is left to settle.
+  React.useEffect(() => {
+    if (unavailableReason && phase === "confirming") { setPhase("idle"); setMessage(null); }
+  }, [unavailableReason, phase]);
+
+  // True when focus is inside this control, or already lost to the body.
+  const focusIsHere = () => {
+    const active = document.activeElement;
+    return !active || active === document.body || Boolean(rootRef.current && rootRef.current.contains(active));
+  };
+
+  const cancel = () => {
+    restoreFocus.current = focusIsHere();
+    setPhase("idle");
+    setMessage(null);
+  };
+
+  const confirm = async () => {
+    if (phase === "pending") return;
+    setPhase("pending");
+    setMessage(null);
+    try {
+      const receipt = await onConfirm();
+      if (!mounted.current) return;
+      restoreFocus.current = focusIsHere();
+      setPhase("done");
+      setMessage(typeof receipt === "string" && receipt ? receipt : `${label}: accepted`);
+    } catch (error) {
+      if (!mounted.current) return;
+      restoreFocus.current = focusIsHere();
+      setPhase("failed");
+      setMessage(error instanceof Error ? error.message : String(error));
+    }
+  };
+
+  // The receipt sits in a live region that is always mounted, so screen readers announce text set
+  // into it; a region inserted together with its text is often skipped. A failure is a separate alert.
+  const settled = message && (phase === "done" || phase === "failed");
+  const result = [
+    h("span", { key: "status", className: "cx-confirm__result", "data-result": phase === "done" && settled ? "done" : undefined,
+      role: "status" }, phase === "done" && settled ? message : ""),
+    phase === "failed" && settled
+      ? h("span", { key: "alert", className: "cx-confirm__result", "data-result": "failed", role: "alert" }, "failed · " + message)
+      : null
+  ];
+
+  // An unavailable control is shown disabled with its reason in words: never hidden, never faked.
+  if (unavailableReason) {
+    return h("span", { ref: rootRef, className: "cx-confirm", "data-phase": "unavailable" },
+      h(AriaButton, { attrs: { "aria-describedby": reasonId } },
+        h(Button, { variant, size, icon, disabled: true }, label)),
+      h("span", { id: reasonId, className: "cx-confirm__unavailable" }, "unavailable · " + unavailableReason),
+      result);
+  }
+
+  const open = phase === "confirming" || phase === "pending";
+  const pending = phase === "pending";
+  return h("span", { ref: rootRef, className: "cx-confirm", "data-phase": phase },
+    open ? null : h(AriaButton, { buttonRef: triggerRef },
+      h(Button, { variant, size, icon, onClick: () => { setMessage(null); setPhase("confirming"); } }, label)),
+    open ? h("div", { className: "cx-confirm__region", role: "group", "aria-label": "Confirm " + label,
+        onKeyDown: (event) => { if (event.key === "Escape" && phase === "confirming") { event.stopPropagation(); cancel(); } } },
+      h("p", { className: "cx-confirm__summary" }, summary),
+      details && details.length ? h("ul", { className: "cx-confirm__details" }, details.map((line) => h("li", { key: line }, line))) : null,
+      h("p", { className: "cx-confirm__reversal" }, REVERSIBILITY[reversibility] || REVERSIBILITY.unknown),
+      h("span", { className: "cx-confirm__buttons" },
+        // Pending keeps the button focusable: aria-disabled and a guarded click, not `disabled`.
+        h(AriaButton, { attrs: { "aria-disabled": pending ? "true" : null, "aria-busy": pending ? "true" : null } },
+          h(Button, { variant: variant === "danger" ? "danger" : "primary", size, onClick: confirm }, pending ? pendingLabel : confirmLabel)),
+        h(AriaButton, { buttonRef: cancelRef },
+          h(Button, { size, onClick: cancel, disabled: pending }, "Cancel")))) : null,
+    result);
+}
+Object.assign(__ds_scope, { AriaButton, ConfirmAction });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/ConfirmAction/ConfirmAction.jsx", error: String((e && e.message) || e) }); }
+
+// components/TraceChain/TraceChain.jsx
+try { (() => {
+// From Core-X TraceChain: the records from what started a run to what it produced, for example trigger,
+// job, approval, review, worker, run, evidence. Every step is either a real linked record or an explicit
+// gap; the chain never infers a link that the records do not carry.
+const h = React.createElement;
+
+function TraceChain({ steps = [], label }) {
+  const Badge = __ds_scope.Badge, Button = __ds_scope.Button, AriaButton = __ds_scope.AriaButton;
+  return h("ol", { className: "cx-trace", "aria-label": label },
+    steps.map((step) => {
+      const open = step.openLabel || "Open";
+      return h("li", { key: step.id, className: "cx-trace__step", "data-linked": step.ref ? "true" : "false" },
+        h("span", { className: "cx-trace__label" }, step.label),
+        step.ref
+          ? h("span", { className: "cx-trace__ref", title: step.ref }, step.ref)
+          : h("span", { className: "cx-trace__gap" }, step.missing || "not linked"),
+        step.status ? h("span", { className: "cx-opslist__badge", "data-tone": step.status.tone || "neutral", title: step.status.title },
+          h(Badge, { tone: step.status.tone, dotted: step.status.dotted, dot: true }, step.status.label)) : null,
+        step.at ? h("span", { className: "cx-trace__at" }, step.at) : null,
+        step.extra || null,
+        step.ref && step.onOpen
+          ? h(AriaButton, { attrs: { "aria-label": `${open} ${step.label} ${step.ref}` } },
+              h(Button, { size: "sm", onClick: step.onOpen }, open))
+          : null);
+    }));
+}
+Object.assign(__ds_scope, { TraceChain });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/TraceChain/TraceChain.jsx", error: String((e && e.message) || e) }); }
+
 __ds_ns.CX_ENTITIES = __ds_scope.CX_ENTITIES;
 
 __ds_ns.CX_INSTITUTIONS = __ds_scope.CX_INSTITUTIONS;
@@ -7581,5 +7853,13 @@ __ds_ns.Graph = __ds_scope.Graph;
 __ds_ns.RadialGraph = __ds_scope.RadialGraph;
 
 __ds_ns.ActionHUD = __ds_scope.ActionHUD;
+
+__ds_ns.OpsList = __ds_scope.OpsList;
+
+__ds_ns.DetailInspector = __ds_scope.DetailInspector;
+
+__ds_ns.ConfirmAction = __ds_scope.ConfirmAction;
+
+__ds_ns.TraceChain = __ds_scope.TraceChain;
 
 })();
