@@ -16,6 +16,12 @@ export interface BadgeProps {
   solid?: boolean;
   /** Leading 5px status dot inside the badge. */
   dot?: boolean;
+  /** Tooltip text (e.g. source of the status). */
+  title?: string;
+  /** Additional CSS class names. */
+  className?: string;
+  /** Element id (e.g. for aria-describedby). */
+  id?: string;
 }
 
 export declare function Badge(props: BadgeProps): JSX.Element;
@@ -30,15 +36,31 @@ export interface ButtonProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
-  /** Inline SVG element rendered before the label. 14px, stroke 1.5. */
-  icon?: React.ReactNode;
+  /** In-flight action: sets aria-disabled and aria-busy, ignores activation, keeps focus, cursor progress, 0.75 opacity. */
+  pending?: boolean;
+  /** Label shown while pending (e.g. "Executing..."). Falls back to children when omitted. */
+  pendingLabel?: React.ReactNode;
+  /** Icon registry name (e.g. "send") or an inline SVG element rendered before the label. */
+  icon?: string | React.ReactNode;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   type?: "button" | "submit" | "reset";
   /** Stretch to the container width. */
   full?: boolean;
+  /** Accessible name (aria-label). */
+  ariaLabel?: string;
+  /** Element id(s) describing the button (aria-describedby). */
+  ariaDescribedBy?: string;
+  /** Disclosure state (aria-expanded). */
+  ariaExpanded?: boolean;
+  /** Controlled element id(s) (aria-controls). */
+  ariaControls?: string;
+  /** Tooltip text. */
+  title?: string;
+  /** Additional CSS class names. */
+  className?: string;
 }
 
-export declare function Button(props: ButtonProps): JSX.Element;
+export declare const Button: React.ForwardRefExoticComponent<ButtonProps & React.RefAttributes<HTMLButtonElement>>;
 
 // ─────────────── Card ───────────────
 export type CardVariant =
@@ -156,7 +178,7 @@ export interface EmptyStateProps {
   title: string;
   /** One sentence of Inter prose. What the system tried. Never an apology. */
   detail?: string;
-  /** The command or path that resolves it. Rendered as mono in a dashed box. */
+  /** The command or path that resolves it. Rendered as mono in a dashed box; wraps long commands. */
   hint?: string;
   /** A Button, usually. Optional — an empty state need not be actionable. */
   action?: React.ReactNode;
@@ -164,6 +186,8 @@ export interface EmptyStateProps {
   icon?: string;
   /** For inline use inside a small panel. */
   compact?: boolean;
+  /** Additional CSS class names. */
+  className?: string;
 }
 
 export declare function EmptyState(props: EmptyStateProps): JSX.Element;
@@ -379,6 +403,8 @@ export interface ProvenanceChipProps {
   detail?: string;
   /** Pre-formatted relative age. e.g. "14m ago". */
   age?: string;
+  /** Additional CSS class names. */
+  className?: string;
 }
 
 export declare function ProvenanceChip(props: ProvenanceChipProps): JSX.Element;

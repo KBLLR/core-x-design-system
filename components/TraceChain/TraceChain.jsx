@@ -4,7 +4,7 @@
 const h = React.createElement;
 
 export function TraceChain({ steps = [], label }) {
-  const Badge = __ds_scope.Badge, Button = __ds_scope.Button, AriaButton = __ds_scope.AriaButton;
+  const Badge = __ds_scope.Badge, Button = __ds_scope.Button;
   return h("ol", { className: "cx-trace", "aria-label": label },
     steps.map((step) => {
       const open = step.openLabel || "Open";
@@ -13,13 +13,11 @@ export function TraceChain({ steps = [], label }) {
         step.ref
           ? h("span", { className: "cx-trace__ref", title: step.ref }, step.ref)
           : h("span", { className: "cx-trace__gap" }, step.missing || "not linked"),
-        step.status ? h("span", { className: "cx-opslist__badge", "data-tone": step.status.tone || "neutral", title: step.status.title },
-          h(Badge, { tone: step.status.tone, dotted: step.status.dotted, dot: true }, step.status.label)) : null,
+        step.status ? h(Badge, { tone: step.status.tone, dotted: step.status.dotted, dot: true, title: step.status.title }, step.status.label) : null,
         step.at ? h("span", { className: "cx-trace__at" }, step.at) : null,
         step.extra || null,
         step.ref && step.onOpen
-          ? h(AriaButton, { attrs: { "aria-label": `${open} ${step.label} ${step.ref}` } },
-              h(Button, { size: "sm", onClick: step.onOpen }, open))
+          ? h(Button, { size: "sm", ariaLabel: `${open} ${step.label} ${step.ref}`, onClick: step.onOpen }, open)
           : null);
     }));
 }

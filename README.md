@@ -70,7 +70,7 @@ Four components for panels that read and change live state: `OpsList`, `DetailIn
 - Every mutation is a two-step confirm that names the exact route and whether it can be undone.
 - An unavailable control stays visible and says why.
 
-Details and proposed changes to Badge, Button and EmptyState: [GUIDE.md](GUIDE.md#operator-patterns).
+Details and adopted upgrades to Button, Badge, ProvenanceChip and EmptyState: [GUIDE.md](GUIDE.md#operator-patterns).
 
 ## What is in here
 
