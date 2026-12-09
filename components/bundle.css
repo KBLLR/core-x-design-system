@@ -955,11 +955,228 @@ html, body {
 .cx-hud__actions { display: flex; gap: var(--space-5); margin-top: var(--space-7); }
 .cx-hud__actions > * { flex: 1; }
 
+/* ── Core primitives: Badge, Button, ProvenanceChip, EmptyState ──
+   Stylesheet-driven so hover, focus-visible and accessible text mixes work across all themes.
+   Small muted/status text mixes toward fg1 (>= 4.5:1 on light ground); dots and borders keep the raw hue. */
+.cx-badge {
+  --cx-badge-hue: var(--fg2);
+  --cx-badge-text: color-mix(in srgb, var(--fg2) 60%, var(--fg1));
+  --cx-badge-border: var(--border-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  border: 1px dashed var(--cx-badge-border);
+  border-radius: var(--radius);
+  color: var(--cx-badge-text);
+  background: transparent;
+  white-space: nowrap;
+}
+.cx-badge[data-mono="false"] {
+  font-family: var(--font-heading);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cx-badge[data-dotted="true"] { border-style: dotted; }
+.cx-badge[data-tone="up"] {
+  --cx-badge-hue: var(--status-green);
+  --cx-badge-text: color-mix(in srgb, var(--status-green) 55%, var(--fg1));
+  --cx-badge-border: color-mix(in srgb, var(--status-green) 45%, var(--border-light));
+}
+.cx-badge[data-tone="warn"] {
+  --cx-badge-hue: var(--status-amber);
+  --cx-badge-text: color-mix(in srgb, var(--status-amber) 35%, var(--fg1));
+  --cx-badge-border: color-mix(in srgb, var(--status-amber) 45%, var(--border-light));
+}
+.cx-badge[data-tone="down"] {
+  --cx-badge-hue: var(--status-red);
+  --cx-badge-text: color-mix(in srgb, var(--status-red) 80%, var(--fg1));
+  --cx-badge-border: color-mix(in srgb, var(--status-red) 45%, var(--border-light));
+}
+.cx-badge[data-tone="info"] {
+  --cx-badge-hue: var(--status-blue);
+  --cx-badge-text: color-mix(in srgb, var(--status-blue) 55%, var(--fg1));
+  --cx-badge-border: color-mix(in srgb, var(--status-blue) 45%, var(--border-light));
+}
+.cx-badge[data-solid="true"] {
+  border-color: transparent;
+  background: var(--cx-badge-text);
+  color: var(--bg);
+}
+.cx-badge__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cx-badge-hue);
+  flex-shrink: 0;
+}
+.cx-badge[data-solid="true"] .cx-badge__dot { background: var(--bg); }
+
+.cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: 10px 18px;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: var(--track-brand);
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--t-hover);
+}
+.cx-btn[data-size="sm"] { padding: 6px 12px; font-size: var(--text-xs); }
+.cx-btn[data-size="md"] { padding: 10px 18px; font-size: var(--text-sm); }
+.cx-btn[data-size="lg"] { padding: 13px 24px; font-size: 12px; }
+.cx-btn[data-full="true"] { width: 100%; }
+.cx-btn[data-variant="primary"] {
+  background: var(--fg1);
+  color: var(--bg);
+  border: 1px solid var(--fg1);
+}
+.cx-btn[data-variant="primary"]:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: var(--accent);
+}
+.cx-btn[data-variant="ghost"] {
+  background: transparent;
+  color: color-mix(in srgb, var(--fg2) 60%, var(--fg1));
+  border: 1px dashed var(--border);
+}
+.cx-btn[data-variant="ghost"]:not(:disabled):not([aria-disabled="true"]):hover {
+  color: var(--fg1);
+  border-style: solid;
+  border-color: var(--fg1);
+}
+.cx-btn[data-variant="danger"] {
+  background: transparent;
+  color: color-mix(in srgb, var(--status-red) 80%, var(--fg1));
+  border: 1px dashed color-mix(in srgb, var(--status-red) 50%, var(--border-light));
+}
+.cx-btn[data-variant="danger"]:not(:disabled):not([aria-disabled="true"]):hover {
+  border-style: solid;
+  border-color: var(--status-red);
+}
+.cx-btn:focus-visible {
+  outline: 2px solid var(--fg1);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.cx-btn[aria-busy="true"] { opacity: 0.75; cursor: progress; }
+.cx-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.cx-provenance {
+  --cx-prov-hue: var(--fg3);
+  --cx-prov-text: color-mix(in srgb, var(--fg2) 60%, var(--fg1));
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cx-prov-text);
+  border: 1px dashed color-mix(in srgb, var(--cx-prov-hue) 45%, var(--border-light));
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+.cx-provenance[data-status="fresh"] {
+  --cx-prov-hue: var(--status-green);
+  --cx-prov-text: color-mix(in srgb, var(--status-green) 55%, var(--fg1));
+}
+.cx-provenance[data-status="stale"] {
+  --cx-prov-hue: var(--status-amber);
+  --cx-prov-text: color-mix(in srgb, var(--status-amber) 35%, var(--fg1));
+}
+.cx-provenance[data-status="failed"] {
+  --cx-prov-hue: var(--status-red);
+  --cx-prov-text: color-mix(in srgb, var(--status-red) 80%, var(--fg1));
+}
+.cx-provenance[data-status="partial"] {
+  --cx-prov-hue: var(--status-blue);
+  --cx-prov-text: color-mix(in srgb, var(--status-blue) 55%, var(--fg1));
+}
+.cx-provenance[data-status="missing"] {
+  --cx-prov-hue: var(--fg3);
+  --cx-prov-text: color-mix(in srgb, var(--fg2) 60%, var(--fg1));
+}
+.cx-provenance__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cx-prov-hue);
+  flex-shrink: 0;
+}
+.cx-provenance__age { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)); }
+
+.cx-empty {
+  --cx-empty-tone: var(--fg3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 38px 24px;
+  min-height: 160px;
+  text-align: center;
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--fg1) 2%, transparent);
+}
+.cx-empty[data-compact="true"] { gap: 6px; padding: 20px 16px; min-height: 0; }
+.cx-empty[data-kind="error"] {
+  --cx-empty-tone: var(--status-red);
+  background: color-mix(in srgb, var(--status-red) 4%, transparent);
+  border-color: color-mix(in srgb, var(--status-red) 30%, var(--border-light));
+}
+.cx-empty[data-kind="denied"] { --cx-empty-tone: var(--status-amber); }
+.cx-empty[data-kind="offline"] { --cx-empty-tone: var(--status-red); }
+.cx-empty__icon { color: var(--cx-empty-tone); opacity: 0.7; }
+.cx-empty__title {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--track-brand);
+  color: color-mix(in srgb, var(--fg2) 60%, var(--fg1));
+}
+.cx-empty[data-compact="true"] .cx-empty__title { font-size: var(--text-sm); }
+.cx-empty[data-kind="error"] .cx-empty__title { color: color-mix(in srgb, var(--status-red) 80%, var(--fg1)); }
+.cx-empty__detail {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--fg2) 60%, var(--fg1));
+  max-width: var(--measure-tight);
+  line-height: 1.5;
+  margin: 0;
+}
+.cx-empty__hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--fg1);
+  background: var(--bg-input);
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius);
+  padding: 3px 8px;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.cx-empty__action { margin-top: 4px; }
+
 /* ── Operator ── from Core-X operator panels: OpsList, DetailInspector, ConfirmAction, TraceChain.
    Content: square, 1px dashed, never glass. Solid only for selection, focus and the open confirm strip.
    Muted text mixes fg2 toward fg1 so small text keeps contrast on the light ground; fg3 is not used for text. */
-.cx-btnwrap { display: contents; }
-
 .cx-opslist { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; color: var(--fg1); }
 .cx-opslist__row { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-3); border: 1px dashed var(--border-light); border-radius: var(--radius);
   background: transparent; transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
@@ -970,7 +1187,6 @@ html, body {
 .cx-opslist__select[data-static="true"] { cursor: default; }
 .cx-opslist__select:focus-visible { outline: 2px solid var(--fg1); outline-offset: -2px; box-shadow: inset 0 0 0 4px var(--accent); }
 .cx-opslist__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
-.cx-opslist__badge { display: inline-flex; }
 .cx-opslist__kind { padding: 1px var(--space-2); color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)); border: 1px dashed var(--border-light);
   font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: lowercase; white-space: nowrap; }
 .cx-opslist__title { min-width: 0; overflow: hidden; color: var(--fg1); font-family: var(--font-mono); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
@@ -996,7 +1212,6 @@ html, body {
 .cx-inspector__actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4); padding-top: var(--space-4); border-top: 1px dashed var(--border-light); }
 
 .cx-confirm { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); max-width: 100%; }
-.cx-confirm button:focus-visible { outline: 2px solid var(--fg1); outline-offset: 2px; box-shadow: 0 0 0 4px var(--accent); }
 .cx-confirm__unavailable, .cx-confirm__result, .cx-confirm__reversal { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)); font-family: var(--font-mono);
   font-size: var(--text-xs); letter-spacing: var(--track-mono); overflow-wrap: anywhere; }
 .cx-confirm__result[data-result="done"] { color: color-mix(in srgb, var(--status-green) 55%, var(--fg1)); }
@@ -1020,30 +1235,6 @@ html, body {
   letter-spacing: 0.12em; text-transform: uppercase; }
 .cx-trace__ref { max-width: 26ch; overflow: hidden; font-family: var(--font-mono); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
 .cx-trace__gap, .cx-trace__at { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)); font-family: var(--font-mono); font-size: 10.5px; }
-.cx-trace button:focus-visible, .cx-inspector button:focus-visible, .cx-opslist__actions button:focus-visible { outline: 2px solid var(--fg1); outline-offset: 2px; }
-
-/* Text-safe colours for the bundled Button, Badge and ProvenanceChip inside the operator components.
-   Those modules set colour inline (raw status hues, fg2, beige on accent), which falls below 4.5:1 for
-   small text on the light ground: accent primary 1.7:1, fg2 3.8:1, amber 2.3:1, green 3.4:1, blue 3.6:1,
-   fg-dim 1.3:1. !important is needed only to beat those inline styles. Dots and borders keep the raw hue.
-   Remove this block when the modules adopt the proposed changes in GUIDE.md (Operator patterns). */
-:is(.cx-opslist, .cx-inspector, .cx-confirm, .cx-trace) button[data-variant="ghost"] { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)) !important; }
-:is(.cx-opslist, .cx-inspector, .cx-confirm, .cx-trace) button[data-variant="primary"] { color: var(--bg) !important; background: var(--fg1) !important; border-color: var(--fg1) !important; }
-:is(.cx-opslist, .cx-inspector, .cx-confirm, .cx-trace) button[data-variant]:not(:disabled):not([aria-disabled="true"]):hover { border-style: solid !important; }
-:is(.cx-opslist, .cx-inspector, .cx-confirm, .cx-trace) button[data-variant="ghost"]:not(:disabled):not([aria-disabled="true"]):hover { color: var(--fg1) !important; }
-:is(.cx-opslist, .cx-inspector, .cx-confirm, .cx-trace) button[data-variant="primary"]:not(:disabled):not([aria-disabled="true"]):hover { border-color: var(--accent) !important; }
-:is(.cx-opslist, .cx-inspector, .cx-confirm, .cx-trace) button[data-variant="danger"]:not(:disabled):not([aria-disabled="true"]):hover { border-color: var(--status-red) !important; }
-.cx-confirm button[aria-busy="true"] { cursor: progress !important; opacity: 0.75 !important; }
-.cx-opslist__badge[data-tone="neutral"] > span { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)) !important; }
-.cx-opslist__badge[data-tone="up"] > span { color: color-mix(in srgb, var(--status-green) 55%, var(--fg1)) !important; }
-.cx-opslist__badge[data-tone="warn"] > span { color: color-mix(in srgb, var(--status-amber) 35%, var(--fg1)) !important; }
-.cx-opslist__badge[data-tone="info"] > span { color: color-mix(in srgb, var(--status-blue) 55%, var(--fg1)) !important; }
-.cx-inspector__provenance { display: inline-flex; }
-.cx-inspector__provenance[data-status="fresh"] > span { color: color-mix(in srgb, var(--status-green) 55%, var(--fg1)) !important; }
-.cx-inspector__provenance[data-status="stale"] > span { color: color-mix(in srgb, var(--status-amber) 35%, var(--fg1)) !important; }
-.cx-inspector__provenance[data-status="partial"] > span { color: color-mix(in srgb, var(--status-blue) 55%, var(--fg1)) !important; }
-.cx-inspector__provenance[data-status="missing"] > span { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)) !important; }
-.cx-inspector__provenance > span > span:not(:first-child) { color: color-mix(in srgb, var(--fg2) 60%, var(--fg1)) !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .cx-opslist__row { transition-duration: 0.01ms; }

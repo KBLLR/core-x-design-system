@@ -9,22 +9,6 @@ const REVERSIBILITY = {
   "no-side-effects": "side effects: none, enforced by the owning service"
 };
 
-// The bundled Button takes no ref or aria props; reach its <button> through a wrapper. Shared with
-// DetailInspector and TraceChain through the bundle scope; not exported on the namespace. It sets the
-// attributes after mount, so they are missing from server or static markup: the bundle is client-only.
-// Delete it once Button forwards a ref and aria props (GUIDE.md, Operator patterns).
-export function AriaButton({ attrs, buttonRef, children }) {
-  const ref = React.useRef(null);
-  React.useLayoutEffect(() => {
-    const btn = ref.current && ref.current.querySelector("button");
-    if (buttonRef) buttonRef.current = btn;
-    if (btn && attrs) for (const [k, v] of Object.entries(attrs)) v == null ? btn.removeAttribute(k) : btn.setAttribute(k, v);
-    // A trigger that unmounts must not stay the focus target.
-    return () => { if (buttonRef && buttonRef.current === btn) buttonRef.current = null; };
-  });
-  return h("span", { ref, className: "cx-btnwrap" }, children);
-}
-
 export function ConfirmAction({ label, variant = "ghost", size = "sm", icon, summary, details, reversibility = "unknown",
   confirmLabel = "Confirm & execute", pendingLabel = "Executing...", unavailableReason, onConfirm }) {
   const Button = __ds_scope.Button;
@@ -97,8 +81,7 @@ export function ConfirmAction({ label, variant = "ghost", size = "sm", icon, sum
   // An unavailable control is shown disabled with its reason in words: never hidden, never faked.
   if (unavailableReason) {
     return h("span", { ref: rootRef, className: "cx-confirm", "data-phase": "unavailable" },
-      h(AriaButton, { attrs: { "aria-describedby": reasonId } },
-        h(Button, { variant, size, icon, disabled: true }, label)),
+      h(Button, { variant, size, icon, disabled: true, ariaDescribedBy: reasonId }, label),
       h("span", { id: reasonId, className: "cx-confirm__unavailable" }, "unavailable · " + unavailableReason),
       result);
   }
@@ -106,8 +89,7 @@ export function ConfirmAction({ label, variant = "ghost", size = "sm", icon, sum
   const open = phase === "confirming" || phase === "pending";
   const pending = phase === "pending";
   return h("span", { ref: rootRef, className: "cx-confirm", "data-phase": phase },
-    open ? null : h(AriaButton, { buttonRef: triggerRef },
-      h(Button, { variant, size, icon, onClick: () => { setMessage(null); setPhase("confirming"); } }, label)),
+    open ? null : h(Button, { ref: triggerRef, variant, size, icon, onClick: () => { setMessage(null); setPhase("confirming"); } }, label),
     open ? h("div", { className: "cx-confirm__region", role: "group", "aria-label": "Confirm " + label,
         onKeyDown: (event) => { if (event.key === "Escape" && phase === "confirming") { event.stopPropagation(); cancel(); } } },
       h("p", { className: "cx-confirm__summary" }, summary),
@@ -115,9 +97,7 @@ export function ConfirmAction({ label, variant = "ghost", size = "sm", icon, sum
       h("p", { className: "cx-confirm__reversal" }, REVERSIBILITY[reversibility] || REVERSIBILITY.unknown),
       h("span", { className: "cx-confirm__buttons" },
         // Pending keeps the button focusable: aria-disabled and a guarded click, not `disabled`.
-        h(AriaButton, { attrs: { "aria-disabled": pending ? "true" : null, "aria-busy": pending ? "true" : null } },
-          h(Button, { variant: variant === "danger" ? "danger" : "primary", size, onClick: confirm }, pending ? pendingLabel : confirmLabel)),
-        h(AriaButton, { buttonRef: cancelRef },
-          h(Button, { size, onClick: cancel, disabled: pending }, "Cancel")))) : null,
+        h(Button, { variant: variant === "danger" ? "danger" : "primary", size, pending, pendingLabel, onClick: confirm }, confirmLabel),
+        h(Button, { ref: cancelRef, size, onClick: cancel, disabled: pending }, "Cancel"))) : null,
     result);
 }

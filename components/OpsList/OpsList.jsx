@@ -26,10 +26,7 @@ export function OpsList({ label, items = [], selectedId, onSelect, renderActions
   const selectedIndex = items.findIndex((item) => item.id === selectedId && selectable(item));
   const tabbable = selectedIndex >= 0 ? selectedIndex : items.findIndex(selectable);
 
-  // A badge wrapped so it can carry an id (for aria-describedby), a title, and data-tone for the
-  // text-safe colour in bundle.css.
-  const badge = (b, id, dot, key) => h("span", { key, id, className: "cx-opslist__badge", "data-tone": b.tone || "neutral", title: b.title },
-    h(Badge, { tone: b.tone, dotted: b.dotted, dot }, b.label));
+  const badge = (b, id, dot, key) => h(Badge, { key, id, tone: b.tone, dotted: b.dotted, dot, title: b.title }, b.label);
 
   return h("ul", { ref: listRef, className: ["cx-opslist", className].filter(Boolean).join(" "), "aria-label": label },
     items.map((item, index) => {

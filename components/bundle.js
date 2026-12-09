@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"KBLLRCoreXDesignSystem_019e2e","components":[{"name":"CX_ENTITIES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_INSTITUTIONS","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_HOUSES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_SPECTRUM","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_ICONS","sourcePath":"assets/icons/icons.js"},{"name":"CX_ICON_NAMES","sourcePath":"assets/icons/icons.js"},{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"Dropdown","sourcePath":"components/Dropdown/Dropdown.jsx"},{"name":"EmptyState","sourcePath":"components/EmptyState/EmptyState.jsx"},{"name":"EntityLoader","sourcePath":"components/EntityLoader/EntityLoader.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"FunnelBar","sourcePath":"components/FunnelBar/FunnelBar.jsx"},{"name":"Icon","sourcePath":"components/Icon/Icon.jsx"},{"name":"Loader","sourcePath":"components/Loader/Loader.jsx"},{"name":"Marquee","sourcePath":"components/Marquee/Marquee.jsx"},{"name":"Panel","sourcePath":"components/Panel/Panel.jsx"},{"name":"ProvenanceChip","sourcePath":"components/ProvenanceChip/ProvenanceChip.jsx"},{"name":"Rail","sourcePath":"components/Rail/Rail.jsx"},{"name":"ServiceChip","sourcePath":"components/ServiceChip/ServiceChip.jsx"},{"name":"Skeleton","sourcePath":"components/Skeleton/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/Sparkline/Sparkline.jsx"},{"name":"StatTile","sourcePath":"components/StatTile/StatTile.jsx"},{"name":"StatusDot","sourcePath":"components/StatusDot/StatusDot.jsx"},{"name":"GlassSurface","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassGroup","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassButton","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"Avatar","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"IdentityRow","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"ChatBubble","sourcePath":"components/ChatBubble/ChatBubble.jsx"},{"name":"SpatialLabel","sourcePath":"components/SpatialLabel/SpatialLabel.jsx"},{"name":"Graph","sourcePath":"components/Graph/Graph.jsx"},{"name":"RadialGraph","sourcePath":"components/Graph/Graph.jsx"},{"name":"ActionHUD","sourcePath":"components/ActionHUD/ActionHUD.jsx"},{"name":"OpsList","sourcePath":"components/OpsList/OpsList.jsx"},{"name":"DetailInspector","sourcePath":"components/DetailInspector/DetailInspector.jsx"},{"name":"ConfirmAction","sourcePath":"components/ConfirmAction/ConfirmAction.jsx"},{"name":"TraceChain","sourcePath":"components/TraceChain/TraceChain.jsx"}],"sourceHashes":{"assets/ecosystem/entities.js":"eecce104395c","assets/icons/icons.js":"b3aa990b8b94","components/Badge/Badge.jsx":"e0d2b07dfafa","components/Button/Button.jsx":"42dfde3b7021","components/Card/Card.jsx":"84ce050dfae5","components/Dropdown/Dropdown.jsx":"e8e737cce2d5","components/EmptyState/EmptyState.jsx":"79968967b212","components/EntityLoader/EntityLoader.jsx":"398cbdada6c8","components/Field/Field.jsx":"9190c5b064bc","components/FunnelBar/FunnelBar.jsx":"3d563e07bfc3","components/Icon/Icon.jsx":"5f736037d6ef","components/Loader/Loader.jsx":"23def181b001","components/Marquee/Marquee.jsx":"acb04cabe9cf","components/Panel/Panel.jsx":"fd01ad406dad","components/ProvenanceChip/ProvenanceChip.jsx":"8c9962aba36c","components/Rail/Rail.jsx":"e73a485d8947","components/ServiceChip/ServiceChip.jsx":"feb92c1da9aa","components/Skeleton/Skeleton.jsx":"577fe774f994","components/Sparkline/Sparkline.jsx":"c6991f9ecf79","components/StatTile/StatTile.jsx":"d8b6743e3e11","components/StatusDot/StatusDot.jsx":"c485f80ef1c7","starter/core-x-app/app.config.js":"cebf317d3ca3","starter/core-x-app/app/modules/home.jsx":"a348ae133f2b","starter/core-x-app/app/modules/ops.jsx":"b8de12aafb53","starter/core-x-app/app/shell.jsx":"27718c2426cf","ui_kits/launcher/AppRegistry.jsx":"3a2e3fff18f8","ui_kits/launcher/LauncherAppGrid.jsx":"34dee5ef220c","ui_kits/launcher/LauncherHome.jsx":"1659f9b09d01","ui_kits/launcher/LauncherTerminal.jsx":"8511069d94fc","ui_kits/launcher/LoginGate.jsx":"0bb84397be42","ui_kits/runtime-v2/BottomBar.jsx":"99caafc80e97","ui_kits/runtime-v2/LeftRail.jsx":"9727410787b6","ui_kits/runtime-v2/RenderPanel.jsx":"7e739c9a2232","ui_kits/runtime-v2/RendererWindow.jsx":"59f2a339d27e","ui_kits/runtime-v2/RightStack.jsx":"9a97c8d7517e","ui_kits/runtime-v2/TopBar.jsx":"c833b27b7fa7","ui_kits/runtime-v2/VoiceStage.jsx":"43b4101c5158","ui_kits/runtime-v2/tweaks-panel.jsx":"22c052960f83","ui_kits/runtime/BoardMode.jsx":"051922a80ca1","ui_kits/runtime/ChatMode.jsx":"8479aee46160","ui_kits/runtime/OrchestratorMode.jsx":"8dbff9931c30","ui_kits/runtime/RuntimeChrome.jsx":"cacf15574157","components/GlassSurface/GlassSurface.jsx":"6343fe199b87","components/Avatar/Avatar.jsx":"339f326b2820","components/ChatBubble/ChatBubble.jsx":"f36373c19f69","components/SpatialLabel/SpatialLabel.jsx":"4e9199b3f22c","components/Graph/Graph.jsx":"0200ead8bb72","components/ActionHUD/ActionHUD.jsx":"05cf1d9ec90f","components/OpsList/OpsList.jsx":"b94bc9afcfdf","components/DetailInspector/DetailInspector.jsx":"a97022befc8c","components/ConfirmAction/ConfirmAction.jsx":"1084642e4ea9","components/TraceChain/TraceChain.jsx":"09a811151c2c"},"inlinedExternals":[],"unexposedExports":[{"name":"cxEntity","sourcePath":"assets/ecosystem/entities.js"},{"name":"cxIconSvg","sourcePath":"assets/icons/icons.js"},{"name":"AriaButton","sourcePath":"components/ConfirmAction/ConfirmAction.jsx"}]} */
+/* @ds-bundle: {"format":4,"namespace":"KBLLRCoreXDesignSystem_019e2e","components":[{"name":"CX_ENTITIES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_INSTITUTIONS","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_HOUSES","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_SPECTRUM","sourcePath":"assets/ecosystem/entities.js"},{"name":"CX_ICONS","sourcePath":"assets/icons/icons.js"},{"name":"CX_ICON_NAMES","sourcePath":"assets/icons/icons.js"},{"name":"Badge","sourcePath":"components/Badge/Badge.jsx"},{"name":"Button","sourcePath":"components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/Card/Card.jsx"},{"name":"Dropdown","sourcePath":"components/Dropdown/Dropdown.jsx"},{"name":"EmptyState","sourcePath":"components/EmptyState/EmptyState.jsx"},{"name":"EntityLoader","sourcePath":"components/EntityLoader/EntityLoader.jsx"},{"name":"Field","sourcePath":"components/Field/Field.jsx"},{"name":"FunnelBar","sourcePath":"components/FunnelBar/FunnelBar.jsx"},{"name":"Icon","sourcePath":"components/Icon/Icon.jsx"},{"name":"Loader","sourcePath":"components/Loader/Loader.jsx"},{"name":"Marquee","sourcePath":"components/Marquee/Marquee.jsx"},{"name":"Panel","sourcePath":"components/Panel/Panel.jsx"},{"name":"ProvenanceChip","sourcePath":"components/ProvenanceChip/ProvenanceChip.jsx"},{"name":"Rail","sourcePath":"components/Rail/Rail.jsx"},{"name":"ServiceChip","sourcePath":"components/ServiceChip/ServiceChip.jsx"},{"name":"Skeleton","sourcePath":"components/Skeleton/Skeleton.jsx"},{"name":"Sparkline","sourcePath":"components/Sparkline/Sparkline.jsx"},{"name":"StatTile","sourcePath":"components/StatTile/StatTile.jsx"},{"name":"StatusDot","sourcePath":"components/StatusDot/StatusDot.jsx"},{"name":"GlassSurface","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassGroup","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"GlassButton","sourcePath":"components/GlassSurface/GlassSurface.jsx"},{"name":"Avatar","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"IdentityRow","sourcePath":"components/Avatar/Avatar.jsx"},{"name":"ChatBubble","sourcePath":"components/ChatBubble/ChatBubble.jsx"},{"name":"SpatialLabel","sourcePath":"components/SpatialLabel/SpatialLabel.jsx"},{"name":"Graph","sourcePath":"components/Graph/Graph.jsx"},{"name":"RadialGraph","sourcePath":"components/Graph/Graph.jsx"},{"name":"ActionHUD","sourcePath":"components/ActionHUD/ActionHUD.jsx"},{"name":"OpsList","sourcePath":"components/OpsList/OpsList.jsx"},{"name":"DetailInspector","sourcePath":"components/DetailInspector/DetailInspector.jsx"},{"name":"ConfirmAction","sourcePath":"components/ConfirmAction/ConfirmAction.jsx"},{"name":"TraceChain","sourcePath":"components/TraceChain/TraceChain.jsx"}],"sourceHashes":{"assets/ecosystem/entities.js":"eecce104395c","assets/icons/icons.js":"b3aa990b8b94","components/Badge/Badge.jsx":"d73c9a2bc89c","components/Button/Button.jsx":"d45195e22244","components/Card/Card.jsx":"84ce050dfae5","components/Dropdown/Dropdown.jsx":"e8e737cce2d5","components/EmptyState/EmptyState.jsx":"cac7f12cc535","components/EntityLoader/EntityLoader.jsx":"398cbdada6c8","components/Field/Field.jsx":"9190c5b064bc","components/FunnelBar/FunnelBar.jsx":"3d563e07bfc3","components/Icon/Icon.jsx":"5f736037d6ef","components/Loader/Loader.jsx":"23def181b001","components/Marquee/Marquee.jsx":"acb04cabe9cf","components/Panel/Panel.jsx":"fd01ad406dad","components/ProvenanceChip/ProvenanceChip.jsx":"e496f8efd7db","components/Rail/Rail.jsx":"e73a485d8947","components/ServiceChip/ServiceChip.jsx":"feb92c1da9aa","components/Skeleton/Skeleton.jsx":"577fe774f994","components/Sparkline/Sparkline.jsx":"c6991f9ecf79","components/StatTile/StatTile.jsx":"d8b6743e3e11","components/StatusDot/StatusDot.jsx":"c485f80ef1c7","starter/core-x-app/app.config.js":"cebf317d3ca3","starter/core-x-app/app/modules/home.jsx":"a348ae133f2b","starter/core-x-app/app/modules/ops.jsx":"b8de12aafb53","starter/core-x-app/app/shell.jsx":"27718c2426cf","ui_kits/launcher/AppRegistry.jsx":"3a2e3fff18f8","ui_kits/launcher/LauncherAppGrid.jsx":"34dee5ef220c","ui_kits/launcher/LauncherHome.jsx":"1659f9b09d01","ui_kits/launcher/LauncherTerminal.jsx":"8511069d94fc","ui_kits/launcher/LoginGate.jsx":"0bb84397be42","ui_kits/runtime-v2/BottomBar.jsx":"99caafc80e97","ui_kits/runtime-v2/LeftRail.jsx":"9727410787b6","ui_kits/runtime-v2/RenderPanel.jsx":"7e739c9a2232","ui_kits/runtime-v2/RendererWindow.jsx":"59f2a339d27e","ui_kits/runtime-v2/RightStack.jsx":"9a97c8d7517e","ui_kits/runtime-v2/TopBar.jsx":"c833b27b7fa7","ui_kits/runtime-v2/VoiceStage.jsx":"43b4101c5158","ui_kits/runtime-v2/tweaks-panel.jsx":"22c052960f83","ui_kits/runtime/BoardMode.jsx":"051922a80ca1","ui_kits/runtime/ChatMode.jsx":"8479aee46160","ui_kits/runtime/OrchestratorMode.jsx":"8dbff9931c30","ui_kits/runtime/RuntimeChrome.jsx":"cacf15574157","components/GlassSurface/GlassSurface.jsx":"6343fe199b87","components/Avatar/Avatar.jsx":"339f326b2820","components/ChatBubble/ChatBubble.jsx":"f36373c19f69","components/SpatialLabel/SpatialLabel.jsx":"4e9199b3f22c","components/Graph/Graph.jsx":"0200ead8bb72","components/ActionHUD/ActionHUD.jsx":"05cf1d9ec90f","components/OpsList/OpsList.jsx":"9eaffebc435a","components/DetailInspector/DetailInspector.jsx":"17d24a7f2c06","components/ConfirmAction/ConfirmAction.jsx":"2ef81fe1a000","components/TraceChain/TraceChain.jsx":"bdb960d45584"},"inlinedExternals":[],"unexposedExports":[{"name":"cxEntity","sourcePath":"assets/ecosystem/entities.js"},{"name":"cxIconSvg","sourcePath":"assets/icons/icons.js"}]} */
 
 (() => {
 
@@ -476,123 +476,100 @@ Object.assign(__ds_scope, { CX_ICONS, CX_ICON_NAMES, cxIconSvg });
 
 // components/Badge/Badge.jsx
 try { (() => {
-const BADGE_TONE = {
-  neutral: {
-    c: "var(--fg2)",
-    b: "var(--border-light)"
-  },
-  up: {
-    c: "var(--status-green)",
-    b: "color-mix(in srgb, var(--status-green) 45%, var(--border-light))"
-  },
-  warn: {
-    c: "var(--status-amber)",
-    b: "color-mix(in srgb, var(--status-amber) 45%, var(--border-light))"
-  },
-  down: {
-    c: "var(--status-red)",
-    b: "color-mix(in srgb, var(--status-red) 45%, var(--border-light))"
-  },
-  info: {
-    c: "var(--status-blue)",
-    b: "color-mix(in srgb, var(--status-blue) 45%, var(--border-light))"
-  }
-};
+// A dashed, tone-coded pill for a short status or label.
+// Raw hue stays on the dot and border; small text uses a text-safe mix (>= 4.5:1 on light ground).
+const h = React.createElement;
+const TONES = new Set(["neutral", "up", "warn", "down", "info"]);
+
 function Badge({
   children,
   tone = "neutral",
   mono = true,
   dotted = false,
   solid = false,
-  dot = false
+  dot = false,
+  title,
+  className,
+  id
 }) {
-  const t = BADGE_TONE[tone] || BADGE_TONE.neutral;
-  const style = {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 5,
-    padding: "2px 6px",
-    fontFamily: mono ? "var(--font-mono)" : "var(--font-heading)",
-    fontSize: 10,
-    lineHeight: 1.5,
-    letterSpacing: mono ? "0.06em" : "0.12em",
-    textTransform: mono ? "none" : "uppercase",
-    border: `1px ${dotted ? "dotted" : "dashed"} ${solid ? "transparent" : t.b}`,
-    color: solid ? "var(--bg)" : t.c,
-    background: solid ? t.c : "transparent",
-    whiteSpace: "nowrap"
-  };
-  return React.createElement("span", {
-    style
-  }, dot && React.createElement("span", {
-    style: {
-      width: 5,
-      height: 5,
-      borderRadius: "50%",
-      background: solid ? "var(--bg)" : t.c,
-      flexShrink: 0
-    }
-  }), children);
+  const safeTone = TONES.has(tone) ? tone : "neutral";
+  return h("span", {
+    id,
+    title,
+    className: ["cx-badge", className].filter(Boolean).join(" "),
+    "data-tone": safeTone,
+    "data-mono": mono ? "true" : "false",
+    "data-dotted": dotted ? "true" : undefined,
+    "data-solid": solid ? "true" : undefined
+  },
+    dot ? h("span", { className: "cx-badge__dot", "aria-hidden": "true" }) : null,
+    children);
 }
 Object.assign(__ds_scope, { Badge });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/Badge/Badge.jsx", error: String((e && e.message) || e) }); }
 
 // components/Button/Button.jsx
 try { (() => {
-function Button({
+// The system's action control: a flat rectangle, Chakra Petch uppercase, no radius, no shadow.
+// Stylesheet-driven so hover, focus-visible and accessible text mixes work across all themes.
+const h = React.createElement;
+const VARIANTS = new Set(["primary", "ghost", "danger"]);
+const SIZES = new Set(["sm", "md", "lg"]);
+
+const Button = React.forwardRef(function Button({
   children,
   variant = "ghost",
   size = "md",
   disabled = false,
+  pending = false,
+  pendingLabel,
   icon,
   onClick,
   type = "button",
-  full = false
-}) {
-  const pad = size === "sm" ? "6px 12px" : size === "lg" ? "13px 24px" : "10px 18px";
-  const fs = size === "sm" ? 10 : size === "lg" ? 12 : 11;
-  const base = {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    padding: pad,
-    fontFamily: "var(--font-heading)",
-    fontSize: fs,
-    fontWeight: 500,
-    letterSpacing: "0.14em",
-    textTransform: "uppercase",
-    whiteSpace: "nowrap",
-    flexShrink: 0,
-    cursor: disabled ? "not-allowed" : "pointer",
-    opacity: disabled ? 0.4 : 1,
-    width: full ? "100%" : "auto",
-    transition: "background .15s, border-color .15s, color .15s"
+  full = false,
+  ariaLabel,
+  ariaDescribedBy,
+  ariaExpanded,
+  ariaControls,
+  title,
+  className
+}, ref) {
+  const safeVariant = VARIANTS.has(variant) ? variant : "ghost";
+  const safeSize = SIZES.has(size) ? size : "md";
+  const iconSize = safeSize === "sm" ? 12 : safeSize === "lg" ? 16 : 14;
+  const iconNode = typeof icon === "string"
+    ? (__ds_scope.Icon ? h(__ds_scope.Icon, { name: icon, size: iconSize }) : null)
+    : icon;
+
+  const handleClick = (event) => {
+    if (disabled || pending) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (onClick) onClick(event);
   };
-  const skin = variant === "primary" ? {
-    background: "var(--accent)",
-    color: "var(--bg)",
-    border: "1px solid var(--accent)"
-  } : variant === "danger" ? {
-    background: "transparent",
-    color: "var(--status-red)",
-    border: "1px dashed color-mix(in srgb, var(--status-red) 50%, var(--border-light))"
-  } : {
-    background: "transparent",
-    color: "var(--fg2)",
-    border: "1px dashed var(--border)"
-  };
-  return React.createElement("button", {
+
+  const label = pending && pendingLabel !== undefined ? pendingLabel : children;
+
+  return h("button", {
+    ref,
     type,
-    onClick,
+    className: ["cx-btn", className].filter(Boolean).join(" "),
     disabled,
-    style: {
-      ...base,
-      ...skin
-    },
-    "data-variant": variant
-  }, icon, children);
-}
+    onClick: handleClick,
+    "aria-label": ariaLabel,
+    "aria-describedby": ariaDescribedBy,
+    "aria-expanded": ariaExpanded,
+    "aria-controls": ariaControls,
+    "aria-disabled": pending ? "true" : undefined,
+    "aria-busy": pending ? "true" : undefined,
+    title,
+    "data-variant": safeVariant,
+    "data-size": safeSize,
+    "data-full": full ? "true" : undefined
+  }, iconNode, label);
+});
 Object.assign(__ds_scope, { Button });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/Button/Button.jsx", error: String((e && e.message) || e) }); }
 
@@ -1915,37 +1892,18 @@ Object.assign(__ds_scope, { Dropdown });
 
 // components/EmptyState/EmptyState.jsx
 try { (() => {
-const KIND = {
-  empty: {
-    tone: "var(--fg3)",
-    icon: "layers"
-  },
-  loading: {
-    tone: "var(--fg3)",
-    icon: "clock"
-  },
-  error: {
-    tone: "var(--status-red)",
-    icon: "error"
-  },
-  denied: {
-    tone: "var(--status-amber)",
-    icon: "lock"
-  },
-  offline: {
-    tone: "var(--status-red)",
-    icon: "plug"
-  },
-  missing: {
-    tone: "var(--fg3)",
-    icon: "search"
-  }
+// The states every data surface owes the operator. Copy must say what the
+// system tried, not how it feels — and an error must name the fix.
+const h = React.createElement;
+const KIND_ICON = {
+  empty: "layers",
+  loading: "clock",
+  error: "error",
+  denied: "lock",
+  offline: "plug",
+  missing: "search"
 };
 
-/**
- * The four states every data surface owes the operator. Copy must say what the
- * system tried, not how it feels — and an error must name the fix.
- */
 function EmptyState({
   kind = "empty",
   title,
@@ -1953,66 +1911,23 @@ function EmptyState({
   hint,
   action,
   icon,
-  compact = false
+  compact = false,
+  className
 }) {
-  const k = KIND[kind] || KIND.empty;
-  return React.createElement("div", {
-    role: kind === "error" ? "alert" : "status",
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: compact ? 6 : 10,
-      padding: compact ? "20px 16px" : "38px 24px",
-      textAlign: "center",
-      border: "1px dashed var(--border-light)",
-      background: kind === "error" ? "rgba(138,48,48,0.04)" : "rgba(16,18,16,0.02)",
-      borderColor: kind === "error" ? "color-mix(in srgb, var(--status-red) 30%, var(--border-light))" : "var(--border-light)",
-      minHeight: compact ? 0 : 160
-    }
-  }, React.createElement("span", {
-    style: {
-      color: k.tone,
-      opacity: 0.7
-    }
-  }, React.createElement(__ds_scope.Icon, {
-    name: icon || k.icon,
-    size: compact ? 20 : 28,
-    stroke: 1.25
-  })), React.createElement("span", {
-    style: {
-      fontFamily: "var(--font-heading)",
-      fontSize: compact ? 11 : 12,
-      fontWeight: 500,
-      textTransform: "uppercase",
-      letterSpacing: "0.14em",
-      color: kind === "error" ? "var(--status-red)" : "var(--fg2)"
-    }
-  }, title), detail && React.createElement("p", {
-    style: {
-      fontFamily: "var(--font-body)",
-      fontSize: 12,
-      color: "var(--fg2)",
-      maxWidth: 46 + "ch",
-      lineHeight: 1.5,
-      margin: 0
-    }
-  }, detail), hint && React.createElement("code", {
-    style: {
-      fontFamily: "var(--font-mono)",
-      fontSize: 10.5,
-      color: "var(--fg1)",
-      background: "rgba(255,255,255,0.32)",
-      border: "1px dashed var(--border-light)",
-      padding: "3px 8px",
-      letterSpacing: "0.02em"
-    }
-  }, hint), action && React.createElement("span", {
-    style: {
-      marginTop: 4
-    }
-  }, action));
+  const safeKind = KIND_ICON[kind] ? kind : "empty";
+  const Icon = __ds_scope.Icon;
+  return h("div", {
+    role: safeKind === "error" ? "alert" : "status",
+    className: ["cx-empty", className].filter(Boolean).join(" "),
+    "data-kind": safeKind,
+    "data-compact": compact ? "true" : undefined
+  },
+    h("span", { className: "cx-empty__icon", "aria-hidden": "true" },
+      Icon ? h(Icon, { name: icon || KIND_ICON[safeKind], size: compact ? 20 : 28, stroke: 1.25 }) : null),
+    h("span", { className: "cx-empty__title" }, title),
+    detail ? h("p", { className: "cx-empty__detail" }, detail) : null,
+    hint ? h("code", { className: "cx-empty__hint" }, hint) : null,
+    action ? h("span", { className: "cx-empty__action" }, action) : null);
 }
 Object.assign(__ds_scope, { EmptyState });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/EmptyState/EmptyState.jsx", error: String((e && e.message) || e) }); }
@@ -2508,67 +2423,32 @@ Object.assign(__ds_scope, { Panel });
 
 // components/ProvenanceChip/ProvenanceChip.jsx
 try { (() => {
+// Says where a number came from and whether to trust it. Never silent, never a percentage.
+// Raw hue stays on the dot and border; label and age use text-safe mixes on light and dark grounds.
+const h = React.createElement;
 const PROV = {
-  fresh: {
-    label: "fresh",
-    tone: "var(--status-green)"
-  },
-  stale: {
-    label: "stale",
-    tone: "var(--status-amber)"
-  },
-  failed: {
-    label: "failed",
-    tone: "var(--status-red)"
-  },
-  missing: {
-    label: "missing",
-    tone: "var(--fg3)"
-  },
-  partial: {
-    label: "partial",
-    tone: "var(--status-blue)"
-  }
+  fresh: "fresh",
+  stale: "stale",
+  failed: "failed",
+  missing: "missing",
+  partial: "partial"
 };
 
-/**
- * Says where a number came from and whether to trust it. Never silent, never
- * a percentage. Every aggregate on screen carries one.
- */
 function ProvenanceChip({
   status = "fresh",
   detail,
-  age
+  age,
+  className
 }) {
-  const p = PROV[status] || PROV.missing;
-  return React.createElement("span", {
+  const safeStatus = PROV[status] ? status : "missing";
+  return h("span", {
     title: detail,
-    style: {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: 5,
-      padding: "1px 6px",
-      fontFamily: "var(--font-mono)",
-      fontSize: 9,
-      letterSpacing: "0.1em",
-      textTransform: "uppercase",
-      color: p.tone,
-      border: `1px dashed color-mix(in srgb, ${p.tone} 45%, var(--border-light))`,
-      whiteSpace: "nowrap"
-    }
-  }, React.createElement("span", {
-    style: {
-      width: 4,
-      height: 4,
-      borderRadius: "50%",
-      background: p.tone,
-      flexShrink: 0
-    }
-  }), p.label, age && React.createElement("span", {
-    style: {
-      color: "var(--fg-dim)"
-    }
-  }, age));
+    className: ["cx-provenance", className].filter(Boolean).join(" "),
+    "data-status": safeStatus
+  },
+    h("span", { className: "cx-provenance__dot", "aria-hidden": "true" }),
+    PROV[safeStatus],
+    age ? h("span", { className: "cx-provenance__age" }, age) : null);
 }
 Object.assign(__ds_scope, { ProvenanceChip });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/ProvenanceChip/ProvenanceChip.jsx", error: String((e && e.message) || e) }); }
@@ -7544,10 +7424,7 @@ function OpsList({ label, items = [], selectedId, onSelect, renderActions, empty
   const selectedIndex = items.findIndex((item) => item.id === selectedId && selectable(item));
   const tabbable = selectedIndex >= 0 ? selectedIndex : items.findIndex(selectable);
 
-  // A badge wrapped so it can carry an id (for aria-describedby), a title, and data-tone for the
-  // text-safe colour in bundle.css.
-  const badge = (b, id, dot, key) => h("span", { key, id, className: "cx-opslist__badge", "data-tone": b.tone || "neutral", title: b.title },
-    h(Badge, { tone: b.tone, dotted: b.dotted, dot }, b.label));
+  const badge = (b, id, dot, key) => h(Badge, { key, id, tone: b.tone, dotted: b.dotted, dot, title: b.title }, b.label);
 
   return h("ul", { ref: listRef, className: ["cx-opslist", className].filter(Boolean).join(" "), "aria-label": label },
     items.map((item, index) => {
@@ -7601,10 +7478,7 @@ const value = (row) => isMissing(row.value)
 
 function DetailInspector({ kind, title, status, badges, provenance, sections = [], actions, onClose, label }) {
   const Badge = __ds_scope.Badge, Button = __ds_scope.Button, ProvenanceChip = __ds_scope.ProvenanceChip;
-  const AriaButton = __ds_scope.AriaButton;
-  // data-tone lets bundle.css give the badge text a colour that keeps 4.5:1 on the light ground.
-  const badge = (b, dot, key) => h("span", { key, className: "cx-opslist__badge", "data-tone": b.tone || "neutral", title: b.title },
-    h(Badge, { tone: b.tone, dotted: b.dotted, dot }, b.label));
+  const badge = (b, dot, key) => h(Badge, { key, tone: b.tone, dotted: b.dotted, dot, title: b.title }, b.label);
   return h("section", { className: "cx-inspector", "aria-label": label || `${kind || "record"} detail` },
     // Focus target when a selection moves the operator to this record.
     h("header", { className: "cx-inspector__header", tabIndex: -1, "data-detail-focus": "true" },
@@ -7612,9 +7486,8 @@ function DetailInspector({ kind, title, status, badges, provenance, sections = [
       h("span", { className: "cx-inspector__title" }, title),
       status ? badge(status, true) : null,
       (badges || []).map((b, i) => badge(b, false, `${b.label}:${b.tone}:${i}`)),
-      provenance ? h("span", { className: "cx-inspector__provenance", "data-status": provenance.status || "fresh" },
-        h(ProvenanceChip, { status: provenance.status, detail: provenance.detail, age: provenance.age })) : null,
-      onClose ? h(AriaButton, { attrs: { "aria-label": "Close detail" } }, h(Button, { size: "sm", onClick: onClose }, "Close")) : null),
+      provenance ? h(ProvenanceChip, { status: provenance.status, detail: provenance.detail, age: provenance.age }) : null,
+      onClose ? h(Button, { size: "sm", ariaLabel: "Close detail", onClick: onClose }, "Close") : null),
     sections.map((section) => h("section", { key: section.id, className: "cx-inspector__section", "aria-label": section.title },
       h("h4", { className: "cx-inspector__section-title" }, section.title),
       section.rows && section.rows.length
@@ -7640,22 +7513,6 @@ const REVERSIBILITY = {
   unknown: "reversal: unknown",
   "no-side-effects": "side effects: none, enforced by the owning service"
 };
-
-// The bundled Button takes no ref or aria props; reach its <button> through a wrapper. Shared with
-// DetailInspector and TraceChain through the bundle scope; not exported on the namespace. It sets the
-// attributes after mount, so they are missing from server or static markup: the bundle is client-only.
-// Delete it once Button forwards a ref and aria props (GUIDE.md, Operator patterns).
-function AriaButton({ attrs, buttonRef, children }) {
-  const ref = React.useRef(null);
-  React.useLayoutEffect(() => {
-    const btn = ref.current && ref.current.querySelector("button");
-    if (buttonRef) buttonRef.current = btn;
-    if (btn && attrs) for (const [k, v] of Object.entries(attrs)) v == null ? btn.removeAttribute(k) : btn.setAttribute(k, v);
-    // A trigger that unmounts must not stay the focus target.
-    return () => { if (buttonRef && buttonRef.current === btn) buttonRef.current = null; };
-  });
-  return h("span", { ref, className: "cx-btnwrap" }, children);
-}
 
 function ConfirmAction({ label, variant = "ghost", size = "sm", icon, summary, details, reversibility = "unknown",
   confirmLabel = "Confirm & execute", pendingLabel = "Executing...", unavailableReason, onConfirm }) {
@@ -7729,8 +7586,7 @@ function ConfirmAction({ label, variant = "ghost", size = "sm", icon, summary, d
   // An unavailable control is shown disabled with its reason in words: never hidden, never faked.
   if (unavailableReason) {
     return h("span", { ref: rootRef, className: "cx-confirm", "data-phase": "unavailable" },
-      h(AriaButton, { attrs: { "aria-describedby": reasonId } },
-        h(Button, { variant, size, icon, disabled: true }, label)),
+      h(Button, { variant, size, icon, disabled: true, ariaDescribedBy: reasonId }, label),
       h("span", { id: reasonId, className: "cx-confirm__unavailable" }, "unavailable · " + unavailableReason),
       result);
   }
@@ -7738,8 +7594,7 @@ function ConfirmAction({ label, variant = "ghost", size = "sm", icon, summary, d
   const open = phase === "confirming" || phase === "pending";
   const pending = phase === "pending";
   return h("span", { ref: rootRef, className: "cx-confirm", "data-phase": phase },
-    open ? null : h(AriaButton, { buttonRef: triggerRef },
-      h(Button, { variant, size, icon, onClick: () => { setMessage(null); setPhase("confirming"); } }, label)),
+    open ? null : h(Button, { ref: triggerRef, variant, size, icon, onClick: () => { setMessage(null); setPhase("confirming"); } }, label),
     open ? h("div", { className: "cx-confirm__region", role: "group", "aria-label": "Confirm " + label,
         onKeyDown: (event) => { if (event.key === "Escape" && phase === "confirming") { event.stopPropagation(); cancel(); } } },
       h("p", { className: "cx-confirm__summary" }, summary),
@@ -7747,13 +7602,11 @@ function ConfirmAction({ label, variant = "ghost", size = "sm", icon, summary, d
       h("p", { className: "cx-confirm__reversal" }, REVERSIBILITY[reversibility] || REVERSIBILITY.unknown),
       h("span", { className: "cx-confirm__buttons" },
         // Pending keeps the button focusable: aria-disabled and a guarded click, not `disabled`.
-        h(AriaButton, { attrs: { "aria-disabled": pending ? "true" : null, "aria-busy": pending ? "true" : null } },
-          h(Button, { variant: variant === "danger" ? "danger" : "primary", size, onClick: confirm }, pending ? pendingLabel : confirmLabel)),
-        h(AriaButton, { buttonRef: cancelRef },
-          h(Button, { size, onClick: cancel, disabled: pending }, "Cancel")))) : null,
+        h(Button, { variant: variant === "danger" ? "danger" : "primary", size, pending, pendingLabel, onClick: confirm }, confirmLabel),
+        h(Button, { ref: cancelRef, size, onClick: cancel, disabled: pending }, "Cancel"))) : null,
     result);
 }
-Object.assign(__ds_scope, { AriaButton, ConfirmAction });
+Object.assign(__ds_scope, { ConfirmAction });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/ConfirmAction/ConfirmAction.jsx", error: String((e && e.message) || e) }); }
 
 // components/TraceChain/TraceChain.jsx
@@ -7764,7 +7617,7 @@ try { (() => {
 const h = React.createElement;
 
 function TraceChain({ steps = [], label }) {
-  const Badge = __ds_scope.Badge, Button = __ds_scope.Button, AriaButton = __ds_scope.AriaButton;
+  const Badge = __ds_scope.Badge, Button = __ds_scope.Button;
   return h("ol", { className: "cx-trace", "aria-label": label },
     steps.map((step) => {
       const open = step.openLabel || "Open";
@@ -7773,13 +7626,11 @@ function TraceChain({ steps = [], label }) {
         step.ref
           ? h("span", { className: "cx-trace__ref", title: step.ref }, step.ref)
           : h("span", { className: "cx-trace__gap" }, step.missing || "not linked"),
-        step.status ? h("span", { className: "cx-opslist__badge", "data-tone": step.status.tone || "neutral", title: step.status.title },
-          h(Badge, { tone: step.status.tone, dotted: step.status.dotted, dot: true }, step.status.label)) : null,
+        step.status ? h(Badge, { tone: step.status.tone, dotted: step.status.dotted, dot: true, title: step.status.title }, step.status.label) : null,
         step.at ? h("span", { className: "cx-trace__at" }, step.at) : null,
         step.extra || null,
         step.ref && step.onOpen
-          ? h(AriaButton, { attrs: { "aria-label": `${open} ${step.label} ${step.ref}` } },
-              h(Button, { size: "sm", onClick: step.onOpen }, open))
+          ? h(Button, { size: "sm", ariaLabel: `${open} ${step.label} ${step.ref}`, onClick: step.onOpen }, open)
           : null);
     }));
 }

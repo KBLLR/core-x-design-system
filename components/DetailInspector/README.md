@@ -8,6 +8,4 @@ The selected record in full: its title, status, provenance, sections of fields a
 - `actions` sits in a dashed footer. Every mutation in it is a ConfirmAction.
 - The header takes focus (`tabindex="-1"`, `data-detail-focus`), so a host can move focus to a newly selected record.
 
-- The Close button gets its accessible name after mount (see GUIDE.md, Operator patterns: client-only).
-
 **Don't** fill a missing field with a plausible default, or put a one-step destructive button in the action bar.
